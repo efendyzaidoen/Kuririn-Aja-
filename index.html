@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KURIRIN AJA - Kurir Se-Pulau Lombok</title>
+<meta name="description" content="Kuririn Aja - Layanan kurir COD & QRIS se-Pulau Lombok. Cepat, aman, terpercaya.">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07070D">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#22C55E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KURIRIN AJA">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2322C55E'/%3E%3Cpath d='M30 65h40M50 25v40' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+:root{--bg:#07070D;--card:rgba(255,255,255,.06);--border:rgba(255,255,255,.1);--green:#22C55E;--muted:#A1A1AA;--blue:#3B82F6;--amber:#F59E0B;--red:#EF4444}
+body{margin:0;background:var(--bg);color:#fff;padding-bottom:120px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 320px at 0% 0%,rgba(34,197,94,.28),transparent 60%),radial-gradient(520px 300px at 100% 15%,rgba(6,182,212,.2),transparent 60%);pointer-events:none;z-index:0}
+header{position:sticky;top:0;z-index:100;background:rgba(7,7,13,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 16px}
+.hTop{max-width:580px;margin:auto;display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#22C55E,#06B6D4);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(34,197,94,.45);flex-shrink:0}
+.logo svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hTop h1{margin:0;font-size:20px;line-height:1}.hTop h1 span{color:#22C55E}.hTop small{color:var(--muted);font-size:11px}
+.pill{margin-left:auto;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.35);color:#4ADE80;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.pill svg{width:12px;height:12px;fill:#4ADE80}
+.wrap{max-width:580px;margin:auto;padding:14px;position:relative;z-index:1}
+.card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:16px;margin-bottom:12px;backdrop-filter:blur(20px)}
+.hero{background:linear-gradient(135deg,#22C55E,#06B6D4 60%,#0EA5E9);border:0;padding:20px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-30px;bottom:-30px;width:160px;height:160px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5'%3E%3Ccircle cx='5.5' cy='17.5' r='2.5'/%3E%3Ccircle cx='18.5' cy='17.5' r='2.5'/%3E%3Cpath d='M15 6h2l2 6h-9V6zM8 17.5H5.5V13h8M8 6H5l-2 6'/%3E%3C/svg%3E") no-repeat center/contain;opacity:.18;transform:rotate(-8deg)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700}
+.chip svg{width:12px;height:12px;fill:#fff}
+label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+input,select{width:100%;padding:13px;background:#14141E;color:#fff;border:1px solid var(--border);border-radius:14px;margin:6px 0 10px;font-size:14px;outline:none;font-family:inherit}
+input:focus,select:focus{border-color:#22C55E}
+input[type="url"]{-webkit-user-select:text;user-select:text}
+.inputMap{cursor:pointer;background:#14141E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2322C55E' stroke-width='2'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:42px}
+.inputMap:active{border-color:#22C55E}
+.btn{width:100%;padding:15px;border:0;border-radius:16px;background:linear-gradient(135deg,#22C55E,#16A34A);color:#fff;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 20px rgba(34,197,94,.3);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit}
+.btn:active{transform:scale(.97)}.btn:disabled{background:#2A2A35;box-shadow:none;color:#777;cursor:not-allowed}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.btnDark{background:#1F1F28;border:1px solid var(--border);box-shadow:none}.btnRed{background:linear-gradient(135deg,#EF4444,#DC2626);box-shadow:0 8px 20px rgba(239,68,68,.3)}.btnBlue{background:linear-gradient(135deg,#3B82F6,#06B6D4);box-shadow:0 8px 20px rgba(59,130,246,.3)}
+.pay{display:flex;gap:8px}.pay button{flex:1;padding:13px;border:1px solid var(--border);border-radius:14px;background:#14141E;color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit}
+.pay button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pay button.active{border-color:#22C55E;background:rgba(34,197,94,.15);color:#4ADE80}
+.kurirCard{display:flex;gap:12px;align-items:center;border:1px solid var(--border);border-radius:18px;padding:12px;margin-bottom:10px;cursor:pointer;background:#14141E;transition:.15s}
+.kurirCard.selected{border-color:#22C55E;background:rgba(34,197,94,.12);box-shadow:0 0 0 1px #22C55E}
+.avatar{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#22C55E,#06B6D4);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex-shrink:0}
+.small{font-size:12px;color:var(--muted)}
+.totalBox{background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#000;border-radius:16px;padding:14px;text-align:center}
+.cover{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}.cover div{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px;font-size:12px;text-align:center}
+.empty{background:rgba(245,158,11,.1);border:1px dashed #F59E0B;border-radius:16px;padding:16px;text-align:center}
+.badge{font-size:10px;padding:4px 10px;border-radius:999px;color:#fff;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+.badge svg{width:10px;height:10px;fill:currentColor}
+.baru{background:#F59E0B}.otw{background:#3B82F6}.selesai{background:#22C55E}.batal{background:#EF4444}
+.menunggu{background:#F59E0B;color:#000}.aktif{background:#22C55E}.ditolak{background:#EF4444}
+.flex{display:flex;gap:8px}.flex button{flex:1;padding:11px;border:0;border-radius:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit}
+.flex button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#map{height:260px;border-radius:18px;z-index:1;margin-bottom:10px;border:1px solid var(--border)}
+#mapKurir{height:260px;border-radius:18px;z-index:1;margin-bottom:10px}
+.stat{display:flex;gap:8px;text-align:center}.stat div{flex:1;background:#14141E;border:1px solid var(--border);border-radius:14px;padding:10px}
+.bottomNav{position:fixed;left:0;right:0;bottom:0;background:rgba(7,7,13,.96);backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:6px;z-index:100;max-width:580px;margin:auto}
+.navBtn{flex:1;border:0;background:transparent;color:#71717A;padding:10px 4px;border-radius:14px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-family:inherit}
+.navBtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.navBtn.active{background:#fff;color:#000}.navBtn.active svg{stroke:#000}
+.tab{display:none}.tab.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.quick button{padding:16px;border:1px solid var(--border);border-radius:18px;background:#14141E;color:#fff;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:inherit}
+.quick button svg{width:28px;height:28px;stroke:#22C55E;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.quick button b{font-size:13px}
+.quick button small{font-size:11px;color:var(--muted);font-weight:400}
+.inputGroup{display:flex;gap:8px;align-items:stretch}
+.inputGroup input{flex:1;margin:6px 0 10px}
+.pasteBtn{padding:0 16px;margin:6px 0 10px;border:0;border-radius:14px;background:#fff;color:#000;font-weight:800;font-size:13px;white-space:nowrap;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+.pasteBtn svg{width:16px;height:16px;stroke:#000;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.clearBtn{padding:0 12px;margin:6px 0 10px;border:1px solid var(--border);border-radius:14px;background:#1F1F28;color:#fff;font-weight:800;cursor:pointer;flex-shrink:0;font-family:inherit;display:inline-flex;align-items:center}
+.clearBtn svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.debugBox{background:#000;border:1px solid #333;border-radius:12px;padding:10px;font-size:11px;color:#A1A1AA;margin-top:10px;line-height:1.6}
+.switch{width:50px;height:28px;background:#333;border-radius:999px;position:relative;cursor:pointer;flex-shrink:0;transition:.2s}
+.switch.on{background:#22C55E}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:.2s}
+.switch.on::after{left:25px}
+.mapPicker{position:fixed;inset:0;background:#07070D;z-index:200;display:none;flex-direction:column}
+.mapPicker.open{display:flex}
+.mapPickerHeader{padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top));background:rgba(7,7,13,.95);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.mapPickerHeader h3{margin:0;font-size:16px;flex:1}
+.mapPickerHeader button{padding:10px 14px;border-radius:12px;font-weight:800;display:inline-flex;align-items:center;gap:6px;font-family:inherit;border:0;cursor:pointer}
+.mapPickerHeader button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#mapPicker{flex:1;width:100%;z-index:1}
+.mapPickerFooter{padding:14px 16px;padding-bottom:calc(14px + env(safe-area-inset-bottom));background:#0A0A12;border-top:1px solid var(--border)}
+.pinCenter{position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);z-index:500;pointer-events:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.pinCenter svg{width:42px;height:42px;fill:#22C55E;stroke:#fff;stroke-width:1.5}
+.searchMapBox{display:flex;gap:8px;margin-top:10px}
+.searchMapBox input{margin:0}
+.searchMapBox button{padding:12px 16px;border:0;border-radius:14px;background:#22C55E;color:#fff;font-weight:800;white-space:nowrap;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.searchMapBox button svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:14px;font-size:13px;font-weight:700;z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:88%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.15)}
+.toast svg{width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:#7F1D1D;border-color:#EF4444}
+.toast.ok{background:#14532D;border-color:#22C55E}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
+.modal.open{display:flex}
+.modalBox{background:#0A0A12;border:1px solid var(--border);border-radius:20px;padding:20px;max-width:380px;width:100%;text-align:center}
+.modalBox h3{margin:0 0 8px}
+.modalBox .ico{width:56px;height:56px;border-radius:16px;background:rgba(34,197,94,.15);display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px}
+.modalBox .ico svg{width:28px;height:28px;stroke:#22C55E;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.modalBox input{margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<!-- SVG SPRITE (ICON LIBRARY) -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M15 6h2l2 6h-9V6zM8 17.5H5.5V13h8M8 6H5l-2 6"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></symbol>
+  <symbol id="i-gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v3M14 21h3M17 17v4"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+</svg>
+
+<header>
+  <div class="hTop">
+    <div class="logo"><svg><use href="#i-bike"/></svg></div>
+    <div>
+      <h1>KURIRIN <span> AJA</span></h1>
+      <small><svg style="width:9px;height:9px;fill:#A1A1AA;vertical-align:-1px"><use href="#i-map-pin"/></svg> Pusat Mataram • Se-Pulau Lombok</small>
+    </div>
+    <div class="pill"><svg><use href="#i-bike"/></svg><span id="jmlKurirHeader">0</span> Aktif</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- HOME -->
+<div id="tab-home" class="tab active">
+  <div class="card hero">
+    <div class="chip"><svg><use href="#i-map-pin"/></svg> SE-LOMBOK • COD / QRIS • 53 KEC.</div>
+    <h2 style="margin:12px 0 6px;font-size:26px;line-height:1.1">Kirim Apa Aja,<br>Se-Pulau Lombok!</h2>
+    <p style="margin:0;opacity:.92;font-size:13px;line-height:1.5">Klik JEMPUT / ANTAR, peta langsung kebuka, tap lokasi, alamat ke-isi otomatis!</p>
+    <div class="flex" style="margin-top:16px">
+      <button class="btn" style="background:#fff;color:#000;box-shadow:none" onclick="showTab('pelanggan')">
+        <svg style="stroke:#000"><use href="#i-bike"/></svg> ORDER SEKARANG
+      </button>
+      <button class="btn btnDark" style="background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.35)" onclick="showTab('kurir')">
+        <svg><use href="#i-plus"/></svg> JADI KURIR
+      </button>
+    </div>
+    <div class="cover">
+      <div>🏙️<br><b>Mataram</b><br><small>6 Kec.</small></div>
+      <div>🌅<br><b>Lobar</b><br><small>10 Kec.</small></div>
+      <div>🏝️<br><b>Loteng</b><br><small>12 Kec.</small></div>
+      <div>🌄<br><b>Lotim</b><br><small>20 Kec.</small></div>
+      <div>🏔️<br><b>Lotara</b><br><small>5 Kec.</small></div>
+      <div>🛵<br><b>53 Kec.</b><br><small>Total Lombok</small></div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b>Akses Cepat</b><span class="small">Pencet langsung jalan</span></div>
+    <div class="quick">
+      <button onclick="showTab('pelanggan')"><svg><use href="#i-cash"/></svg><b>PESAN MAKANAN</b><small>Cakranegara</small></button>
+      <button onclick="showTab('pelanggan')"><svg><use href="#i-box"/></svg><b>KIRIM BARANG</b><small>Se-Lombok</small></button>
+      <button onclick="showTab('kurir')"><svg><use href="#i-bike"/></svg><b>DAFTAR KURIR</b><small>Tunggu ACC</small></button>
+      <button onclick="showTab('admin')"><svg><use href="#i-settings"/></svg><b>ADMIN</b><small>ACC + Password</small></button>
+    </div>
+  </div>
+  <div class="card"><b>Order Kamu Terakhir:</b><div id="myOrdersHome" style="margin-top:10px"></div></div>
+</div>
+
+<!-- ORDER -->
+<div id="tab-pelanggan" class="tab">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b>Pilih Kurir Terverifikasi</b><span class="badge selesai" id="kurirOnlineCount">0 Online</span></div>
+    <small id="infoKurirKosong" style="color:var(--muted)">Hanya kurir yang udah di-ACC Admin yang muncul di sini.</small>
+    <div id="listKurirPelanggan" style="margin-top:12px"></div>
+    <div class="debugBox" id="debugOrder">Debug order: -</div>
+    <label style="margin-top:10px">Filter Per Kabupaten</label>
+    <select id="filterKab" onchange="render()">
+      <option value="Semua">Semua Lombok</option>
+      <option>Kota Mataram</option>
+      <option>Lombok Barat</option>
+      <option>Lombok Tengah</option>
+      <option>Lombok Timur</option>
+      <option>Lombok Utara</option>
+    </select>
+  </div>
+  <div class="card">
+    <div style="background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);border-radius:14px;padding:10px;font-size:13px;margin-bottom:10px" id="lokasiStatus">Mendeteksi lokasi... Pencet kolom JEMPUT / ANTAR buat buka peta.</div>
+    <label>PETA CEPAT - Atau Klik Kolom JEMPUT / ANTAR</label>
+    <div class="flex" style="margin-bottom:8px">
+      <button style="background:#F59E0B;color:#000" onclick="bukaMapPicker('jemput')"><svg><use href="#i-map-pin"/></svg> JEMPUT</button>
+      <button style="background:#3B82F6;color:#fff" onclick="bukaMapPicker('antar')"><svg><use href="#i-target"/></svg> ANTAR</button>
+      <button style="background:#fff;color:#000" onclick="cariLokasiSaya()"><svg style="stroke:#000"><use href="#i-gps"/></svg> GPS</button>
+    </div>
+    <div id="map"></div>
+    <label>NAMA KAMU</label><input id="nama" placeholder="Edho">
+    <label>NO. WA KAMU</label><input id="wa" placeholder="0812xxxx" inputmode="tel" autocomplete="tel">
+    <label>MAU KIRIM APA?</label>
+    <select id="jenis"><option>Makanan</option><option>Minuman</option><option>Barang</option><option>Dokumen</option></select>
+    <label>NAMA BARANG</label><input id="barang" placeholder="Nasi Goreng 2 bungkus">
+
+    <label>JEMPUT - Klik Kolom Ini, Peta Langsung Kebuka!</label>
+    <input id="jemput" class="inputMap" placeholder="Klik di sini → Pilih di Peta (contoh: Mataram Mall)" readonly onclick="bukaMapPicker('jemput')" onfocus="bukaMapPicker('jemput')">
+    <div style="display:flex;gap:8px;margin:-2px 0 10px">
+      <button onclick="pakaiLokasiSayaUntuk('jemput')" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:12px;background:#14141E;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit">
+        <svg style="width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.2"><use href="#i-gps"/></svg> Pakai GPS
+      </button>
+      <button onclick="bukaMapPicker('jemput')" style="flex:1;padding:10px;border:0;border-radius:12px;background:#F59E0B;color:#000;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit">
+        <svg style="width:14px;height:14px;stroke:#000;fill:none;stroke-width:2.2"><use href="#i-map-pin"/></svg> Buka Peta
+      </button>
+    </div>
+
+    <label>ANTAR - Klik Kolom Ini, Peta Langsung Kebuka!</label>
+    <input id="antar" class="inputMap" placeholder="Klik di sini → Pilih di Peta (contoh: Aston Mataram)" readonly onclick="bukaMapPicker('antar')" onfocus="bukaMapPicker('antar')">
+    <div style="display:flex;gap:8px;margin:-2px 0 10px">
+      <button onclick="pakaiLokasiSayaUntuk('antar')" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:12px;background:#14141E;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit">
+        <svg style="width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.2"><use href="#i-gps"/></svg> Pakai GPS
+      </button>
+      <button onclick="bukaMapPicker('antar')" style="flex:1;padding:10px;border:0;border-radius:12px;background:#3B82F6;color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit">
+        <svg style="width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.2"><use href="#i-target"/></svg> Buka Peta
+      </button>
+    </div>
+
+    <label>KABUPATEN TUJUAN</label>
+    <select id="kabTujuan" onchange="updateKecamatan()">
+      <option>Kota Mataram</option><option>Lombok Barat</option><option>Lombok Tengah</option><option>Lombok Timur</option><option>Lombok Utara</option>
+    </select>
+    <label>KECAMATAN TUJUAN - ONGKIR DARI MATARAM</label>
+    <select id="kecamatan" onchange="hitung()"></select>
+    <label>HARGA BARANG (0 kalau sudah bayar)</label><input id="harga" type="number" value="0" oninput="hitung()" inputmode="numeric">
+    <label>CATATAN</label><input id="catatan" placeholder="Pedas, jangan dibanting, dll">
+    <label>BAYAR PAKAI?</label>
+    <div class="pay">
+      <button id="bCOD" class="active" onclick="setBayar('COD')"><svg><use href="#i-cash"/></svg> COD</button>
+      <button id="bQRIS" onclick="setBayar('QRIS')"><svg><use href="#i-qr"/></svg> QRIS</button>
+    </div>
+    <div id="qrisBox" style="display:none;text-align:center;background:#14141E;border:1px dashed #22C55E;border-radius:16px;padding:12px;margin-top:10px">
+      <b>Scan QRIS Kurir</b><br><small id="qrisNama">-</small><br>
+      <img id="qrisImg" src="" style="width:150px;border-radius:12px;margin-top:8px">
+      <br><div id="qrisLinkBox" style="margin-top:8px"></div>
+      <small style="color:var(--muted)">Bayar dulu, kirim bukti ke WA kurir</small>
+    </div>
+  </div>
+  <div class="card">
+    <div class="totalBox">Ongkir: <b id="tOngkir">Rp 10.000</b> • Total: <b id="tTotal">Rp 10.000</b><br><small id="tKurirPilih">Kurir: Belum ada kurir</small><br><small id="tWilayah">Wilayah: -</small></div><br>
+    <button class="btn" id="btnOrder" onclick="order()"><svg><use href="#i-whatsapp"/></svg> ORDER KE KURIR INI VIA WA</button>
+  </div>
+  <div class="card"><b>Semua Order Kamu:</b><div id="myOrders"></div></div>
+</div>
+
+<!-- KURIR -->
+<div id="tab-kurir" class="tab">
+  <div id="kurirBelumLogin">
+    <div class="card" style="background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3)">
+      <b>Daftar / Login Kurir</b><br><small style="color:var(--muted)">Daftar dulu, tunggu Admin ACC.</small>
+    </div>
+    <div class="card">
+      <label>NAMA KURIR</label><input id="kNama" placeholder="Nama kamu" autocomplete="name">
+      <label>NO. WA KAMU</label><input id="kWa" placeholder="0812xxxx" inputmode="tel" autocomplete="tel">
+      <label>KABUPATEN KAMU</label>
+      <select id="kKab"><option>Kota Mataram</option><option>Lombok Barat</option><option>Lombok Tengah</option><option>Lombok Timur</option><option>Lombok Utara</option></select>
+      <label>KECAMATAN KAMU</label><select id="kKec"></select>
+      <label>PLAT MOTOR</label><input id="kPlat" placeholder="DR 1234 XY" autocapitalize="characters" style="text-transform:uppercase">
+      <label>LINK QRIS DANA / QRIS KAMU (Opsional)</label>
+      <div class="inputGroup">
+        <input id="kQris" type="url" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Tempel link DANA di sini..." oninput="previewQris(this.value)" onpaste="setTimeout(()=>previewQris(this.value),100)">
+        <button type="button" class="pasteBtn" onclick="pasteQris()"><svg><use href="#i-copy"/></svg> TEMPEL</button>
+        <button type="button" class="clearBtn" onclick="clearQris()"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <div id="qrisPreview" style="display:none;background:#14141E;border:1px solid var(--border);border-radius:14px;padding:12px;margin:-2px 0 10px;text-align:left">
+        <div style="font-size:12px;color:var(--muted)">Preview QRIS kamu:</div>
+        <div id="qrisPreviewText" style="font-size:12px;word-break:break-all;color:#fff;margin:6px 0"></div>
+        <div id="qrisPreviewImgBox"></div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button type="button" onclick="testQris()" style="flex:1;padding:10px;border:0;border-radius:12px;background:#3B82F6;color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit">
+            <svg style="width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.2"><use href="#i-external"/></svg> TEST
+          </button>
+          <button type="button" onclick="copyQris()" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:12px;background:#1F1F28;color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit">
+            <svg style="width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.2"><use href="#i-copy"/></svg> SALIN
+          </button>
+        </div>
+      </div>
+      <label>PIN (4 angka)</label><input id="kPin" placeholder="1234" type="password" inputmode="numeric" autocomplete="off">
+      <button class="btn" onclick="daftarKurir()"><svg><use href="#i-check"/></svg> DAFTAR / LOGIN JADI KURIR</button>
+    </div>
+    <div class="card"><b>Kurir Terdaftar (<span id="jumlahKurir">0</span>):</b><div id="listKurirAdmin"></div></div>
+  </div>
+
+  <div id="kurirMenunggu" style="display:none">
+    <div class="card">
+      <div style="background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);border-radius:16px;padding:14px;text-align:center">
+        <div style="margin-bottom:8px"><svg style="width:48px;height:48px;stroke:#F59E0B;fill:none;stroke-width:1.8"><use href="#i-clock"/></svg></div>
+        <b style="font-size:18px">Menunggu Persetujuan Admin</b><br>
+        <small id="menungguInfo" style="color:var(--muted)"></small><br><br>
+        <button class="btn btnBlue" onclick="cekStatusKurir()"><svg><use href="#i-refresh"/></svg> CEK STATUS SAYA</button>
+        <button class="btn btnDark" style="margin-top:8px" onclick="logoutKurir()"><svg><use href="#i-x"/></svg> Keluar / Ganti Akun</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="kurirDitolak" style="display:none">
+    <div class="card">
+      <div style="background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);border-radius:16px;padding:14px;text-align:center">
+        <div style="margin-bottom:8px"><svg style="width:48px;height:48px;stroke:#EF4444;fill:none;stroke-width:1.8"><use href="#i-x-circle"/></svg></div>
+        <b>Pendaftaran Ditolak Admin</b><br>
+        <small id="ditolakInfo" style="color:var(--muted)"></small><br><br>
+        <button class="btn" onclick="daftarUlangKurir()"><svg><use href="#i-refresh"/></svg> DAFTAR ULANG</button>
+        <button class="btn btnDark" style="margin-top:8px" onclick="logoutKurir()"><svg><use href="#i-x"/></svg> Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="kurirSudahLogin" style="display:none">
+    <div class="card" style="background:linear-gradient(135deg,#111,#1F1F28)">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b id="haloKurir">Halo!</b>
+        <span class="badge aktif"><svg><use href="#i-check"/></svg> AKTIF</span>
+      </div>
+      <small id="infoKurir" style="color:var(--muted)"></small><br>
+      <div id="kurirQrisInfo" style="margin-top:10px"></div><br>
+      <div class="stat">
+        <div><b id="sBaru">0</b><br><small>Baru</small></div>
+        <div><b id="sOtw">0</b><br><small>OTW</small></div>
+        <div><b id="sSelesai">0</b><br><small>Selesai</small></div>
+        <div style="background:#22C55E"><b id="sUang">Rp 0</b><br><small>Penghasilan</small></div>
+      </div><br>
+      <button style="width:100%;padding:12px;border:0;border-radius:14px;background:#fff;color:#000;font-weight:800;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px" onclick="toggleOnline()">
+        Status: <span id="statusOnline">ONLINE</span> - Klik untuk toggle
+      </button>
+      <button style="width:100%;padding:12px;border:1px solid var(--border);border-radius:14px;background:#1F1F28;color:#fff;font-weight:800;margin-top:8px;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px" onclick="editQris()">
+        <svg style="width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2"><use href="#i-edit"/></svg> EDIT LINK QRIS DANA
+      </button>
+      <button style="width:100%;padding:12px;border:0;border-radius:14px;background:#EF4444;color:#fff;font-weight:800;margin-top:8px;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px" onclick="logoutKurir()">
+        <svg style="width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2"><use href="#i-x"/></svg> Keluar / Ganti Kurir
+      </button>
+    </div>
+    <div class="card"><b>Peta Kurir</b><div id="mapKurir"></div><small id="kurirLokasiTxt" style="color:var(--muted)">Mendeteksi posisi...</small></div>
+    <div class="card"><b>Order Masuk Ke Kamu:</b><div id="kurirOrders"></div></div>
+    <div class="card"><b>Riwayat Penghasilan:</b><div id="riwayat"></div></div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="tab-admin" class="tab">
+  <div class="card" style="background:linear-gradient(135deg,#111,#1F1F28)">
+    <b>Admin Kuririn Aja - Pusat Mataram</b><br><small style="color:var(--muted)">Kelola ACC kurir & order.</small><br><br>
+    <div id="adminLoginBox">
+      <label>PASSWORD ADMIN</label>
+      <input id="pinAdmin" type="password" placeholder="Masukkan password" style="background:#222;border:0" inputmode="numeric" autocomplete="off">
+      <button class="btn" onclick="loginAdmin()"><svg><use href="#i-unlock"/></svg> BUKA ADMIN</button>
+      <button class="btn btnDark" style="margin-top:8px" onclick="bukaMasterReset()"><svg><use href="#i-key"/></svg> LUPA PASSWORD? RESET MASTER</button>
+    </div>
+    <div id="adminSudahLogin" style="display:none">
+      <div style="background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);border-radius:12px;padding:10px;font-size:12px;display:flex;align-items:center;gap:8px">
+        <svg style="width:16px;height:16px;stroke:#22C55E;fill:none;stroke-width:2.4"><use href="#i-check-circle"/></svg>
+        <b>Admin Login</b>
+      </div><br>
+      <button class="btn btnDark" onclick="logoutAdmin()"><svg><use href="#i-lock"/></svg> KELUAR ADMIN</button>
+    </div>
+  </div>
+  <div id="adminContent" style="display:none">
+    <div class="card" style="border:1px solid rgba(245,158,11,.4)">
+      <b>Ganti Password Admin</b><br><br>
+      <label>PASSWORD LAMA</label><input id="passLama" type="password" placeholder="Password lama" inputmode="numeric">
+      <label>PASSWORD BARU (Min 4 karakter)</label><input id="passBaru" type="password" placeholder="Password baru" inputmode="numeric">
+      <label>KONFIRMASI PASSWORD BARU</label><input id="passBaru2" type="password" placeholder="Ketik ulang password baru" inputmode="numeric">
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button class="btn" style="flex:1" onclick="gantiPasswordAdmin()"><svg><use href="#i-check"/></svg> SIMPAN</button>
+        <button class="btn btnDark" style="flex:1" onclick="resetPasswordAdmin()"><svg><use href="#i-refresh"/></svg> RESET KE 1234</button>
+      </div>
+      <div id="passInfo" style="font-size:12px;color:var(--muted);margin-top:8px"></div>
+    </div>
+    <div class="card" style="border:1px solid rgba(34,197,94,.4)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div><b>ACC Otomatis</b><br><small style="color:var(--muted)">Kalau ON, kurir baru langsung AKTIF.</small></div>
+        <div class="switch" id="switchAutoAcc" onclick="toggleAutoAcc()"></div>
+      </div>
+      <div id="autoAccInfo" style="font-size:12px;color:var(--muted);margin-top:8px"></div>
+      <button class="btn btnBlue" style="margin-top:10px" onclick="accSemuaKurir()"><svg><use href="#i-check-circle"/></svg> ACC SEMUA KURIR MENUNGGU</button>
+    </div>
+    <div class="card" style="border:1px solid rgba(245,158,11,.4)">
+      <b>Menunggu Persetujuan (<span id="jmlMenunggu">0</span>)</b>
+      <div id="adminMenungguList" style="margin-top:10px"></div>
+    </div>
+    <div class="card"><b>Rekap Se-Lombok:</b><div id="adminStat"></div></div>
+    <div class="card"><b>Semua Kurir:</b><div id="adminKurirList"></div></div>
+    <div class="card"><b>Semua Order:</b><div id="adminOrderList"></div></div>
+    <div class="card">
+      <b>Zona Bahaya:</b><br>
+      <button class="btn btnRed" style="margin-top:10px" onclick="hapusSemuaKurir()"><svg><use href="#i-trash"/></svg> HAPUS SEMUA KURIR</button>
+      <button class="btn btnDark" style="margin-top:8px" onclick="hapusSemuaOrder()"><svg><use href="#i-trash"/></svg> HAPUS SEMUA ORDER</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- MAP PICKER FULLSCREEN -->
+<div class="mapPicker" id="mapPickerBox">
+  <div class="mapPickerHeader">
+    <button onclick="tutupMapPicker()" style="background:#1F1F28;color:#fff"><svg><use href="#i-x"/></svg> Batal</button>
+    <h3 id="mapPickerTitle">Pilih Lokasi Jemput</h3>
+    <button onclick="pakaiLokasiSayaDiPicker()" style="background:#fff;color:#000"><svg><use href="#i-gps"/></svg> GPS</button>
+  </div>
+  <div style="position:relative;flex:1">
+    <div id="mapPicker"></div>
+    <div class="pinCenter" id="pinCenter"><svg viewBox="0 0 24 24"><use href="#i-map-pin"/></svg></div>
+  </div>
+  <div class="mapPickerFooter">
+    <div style="background:#14141E;border:1px solid var(--border);border-radius:14px;padding:12px">
+      <div style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px">
+        <svg style="width:12px;height:12px;stroke:#22C55E;fill:none;stroke-width:2.4"><use href="#i-map-pin"/></svg>
+        LOKASI YANG DIPILIH (Geser peta, pin ngikutin tengah):
+      </div>
+      <div id="pickerAlamat" style="font-size:14px;font-weight:700;margin-top:4px;line-height:1.4">Mendeteksi alamat...</div>
+      <div id="pickerKoordinat" style="font-size:11px;color:var(--muted);margin-top:2px"></div>
+      <div class="searchMapBox">
+        <input id="cariDiPeta" placeholder="Cari: Mataram Mall, Aston, dll..." onkeydown="if(event.key==='Enter') cariDiPeta()">
+        <button onclick="cariDiPeta()"><svg><use href="#i-search"/></svg> CARI</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn" onclick="konfirmasiPicker()" style="flex:2"><svg><use href="#i-check"/></svg> PAKAI LOKASI INI</button>
+      <button class="btn btnDark" onclick="tutupMapPicker()" style="flex:1">Batal</button>
+    </div>
+    <small style="color:var(--muted);display:block;text-align:center;margin-top:8px">Geser peta biar pin pas di tempat yang mau kamu pilih</small>
+  </div>
+</div>
+
+<!-- MASTER RESET MODAL -->
+<div class="modal" id="masterResetModal">
+  <div class="modalBox">
+    <div class="ico"><svg><use href="#i-key"/></svg></div>
+    <h3>Reset Password Master</h3>
+    <p class="small">Masukkan kode master untuk reset password admin ke default (1234).</p>
+    <input id="kodeMaster" type="password" placeholder="Masukkan kode master" autocomplete="off">
+    <button class="btn" onclick="prosesMasterReset()"><svg><use href="#i-unlock"/></svg> RESET PASSWORD</button>
+    <button class="btn btnDark" style="margin-top:8px" onclick="tutupMasterReset()">Batal</button>
+  </div>
+</div>
+
+<div class="bottomNav">
+  <button class="navBtn active" data-tab="home" onclick="showTab('home')"><svg><use href="#i-home"/></svg>Home</button>
+  <button class="navBtn" data-tab="pelanggan" onclick="showTab('pelanggan')"><svg><use href="#i-bike"/></svg>Order</button>
+  <button class="navBtn" data-tab="kurir" onclick="showTab('kurir')"><svg><use href="#i-box"/></svg>Kurir</button>
+  <button class="navBtn" data-tab="admin" onclick="showTab('admin')"><svg><use href="#i-settings"/></svg>Admin</button>
+</div>
+
+<div id="toastBox" class="toast"></div>
+
+<script>
+// ==========================================
+// KONFIGURASI
+// ==========================================
+const MASTER_CODE = 'QWERTYasd90';
+const DEFAULT_ADMIN_PASS = '1234';
+const MAX_ORDERS_LOCAL = 500;
+
+let DATA_WILAYAH = {
+  "Kota Mataram": [["Mataram",10000],["Cakranegara",10000],["Ampenan",10000],["Selaparang",12000],["Sandubaya",12000],["Sekarbela",12000]],
+  "Lombok Barat": [["Batu Layar",15000],["Gunung Sari",18000],["Lingsar",20000],["Labuapi",20000],["Kuripan",22000],["Narmada",22000],["Kediri",25000],["Gerung",28000],["Lembar",35000],["Sekotong",45000]],
+  "Lombok Tengah": [["Jonggat",30000],["Pringgarata",28000],["Kopang",30000],["Janapria",32000],["Praya",35000],["Praya Tengah",34000],["Praya Barat",36000],["Praya Barat Daya",38000],["Praya Timur",38000],["Pujut",40000],["Batukliang",35000],["Batukliang Utara",38000]],
+  "Lombok Timur": [["Masbagik",40000],["Sakra",40000],["Sakra Barat",42000],["Sakra Timur",43000],["Suralaga",42000],["Selong",45000],["Sukamulia",45000],["Aikmel",45000],["Pringgasela",45000],["Terara",43000],["Sikur",44000],["Labuhan Haji",46000],["Keruak",48000],["Jerowaru",52000],["Montong Gading",48000],["Lenek",50000],["Suwela",52000],["Wanasaba",52000],["Pringgabaya",60000],["Sambelia",65000]],
+  "Lombok Utara": [["Pemenang",35000],["Tanjung",40000],["Gangga",45000],["Kayangan",50000],["Bayan",55000]]
+};
+
+let kurirs = [], orders = [], kurirLogin = null, kurirDipilih = null;
+let bayar = "COD", jemputLatLng = null, antarLatLng = null, lokasiSaya = null;
+let map = null, mapKurir = null, markerJemput = null, markerAntar = null, markerSaya = null, markerSayaKurir = null;
+let mataram = [-8.5833, 116.1167];
+let adminLogin = false;
+
+// ==========================================
+// TOAST & UTIL
+// ==========================================
+let toastTimer = null;
+function toast(msg, tipe){
+  const box = document.getElementById('toastBox');
+  const icon = tipe==='err' ? '#i-x-circle' : tipe==='ok' ? '#i-check-circle' : '#i-info';
+  box.innerHTML = `<svg><use href="${icon}"/></svg><span>${msg}</span>`;
+  box.className = 'toast show' + (tipe ? ' ' + tipe : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ box.className = 'toast'; }, 3000);
+}
+
+function getAdminPass(){ return localStorage.getItem('okgass_admin_pass') || DEFAULT_ADMIN_PASS; }
+function getAutoAcc(){ return localStorage.getItem('okgass_auto_acc') === '1'; }
+
+function simpan(){
+  try {
+    localStorage.setItem('okgass_kurirs_final', JSON.stringify(kurirs));
+    let trimOrders = orders.slice(0, MAX_ORDERS_LOCAL);
+    localStorage.setItem('okgass_orders_final', JSON.stringify(trimOrders));
+    return true;
+  } catch(e) {
+    toast('Penyimpanan penuh! Hapus data lama.', 'err');
+    return false;
+  }
+}
+
+function loadData(){
+  try {
+    kurirs = JSON.parse(localStorage.getItem('okgass_kurirs_final') || '[]');
+    kurirs = kurirs.map(k => {
+      if(!k.status) k.status = 'aktif';
+      if(k.status === 'approved') k.status = 'aktif';
+      return k;
+    });
+    orders = JSON.parse(localStorage.getItem('okgass_orders_final') || '[]');
+    kurirLogin = JSON.parse(localStorage.getItem('okgass_login_final') || 'null');
+    if(kurirLogin){
+      let fresh = kurirs.find(k => k.wa === kurirLogin.wa);
+      if(fresh) kurirLogin = fresh;
+    }
+    kurirDipilih = kurirs.find(k => k.status === 'aktif') || null;
+    adminLogin = localStorage.getItem('okgass_admin_login') === '1';
+  } catch(e) {
+    toast('Data rusak, mulai dari awal.', 'err');
+    kurirs = []; orders = []; kurirLogin = null;
+  }
+}
+
+// ==========================================
+// NAVIGASI
+// ==========================================
+function showTab(p){
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  const target = document.getElementById('tab-' + p);
+  if(target) target.classList.add('active');
+  document.querySelectorAll('.navBtn').forEach(b => b.classList.toggle('active', b.dataset.tab === p));
+  setTimeout(()=>{
+    if(map) map.invalidateSize();
+    if(mapKurir) mapKurir.invalidateSize();
+  }, 300);
+  window.scrollTo({top:0, behavior:'smooth'});
+  render();
+}
+
+// ==========================================
+// MAP PICKER
+// ==========================================
+let pickerMode = 'jemput', mapPickerObj = null, pickerLatLng = null, pickerAlamatText = '', pickerDebounce = null, pickerAbort = null;
+
+function bukaMapPicker(mode){
+  pickerMode = mode;
+  if(document.activeElement) document.activeElement.blur();
+  document.getElementById('mapPickerBox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('mapPickerTitle').innerText = mode === 'jemput' ? 'Pilih Lokasi JEMPUT' : 'Pilih Lokasi ANTAR';
+  document.getElementById('cariDiPeta').value = '';
+
+  setTimeout(()=>{
+    if(!mapPickerObj){
+      mapPickerObj = L.map('mapPicker', {zoomControl:true}).setView(mataram, 14);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'© OSM'}).addTo(mapPickerObj);
+      mapPickerObj.on('moveend', ()=>{
+        let c = mapPickerObj.getCenter();
+        updatePickerAlamat(c.lat, c.lng);
+      });
+    }
+    mapPickerObj.invalidateSize();
+    let startLatLng = null;
+    if(mode === 'jemput' && jemputLatLng) startLatLng = jemputLatLng;
+    if(mode === 'antar' && antarLatLng) startLatLng = antarLatLng;
+    if(!startLatLng && lokasiSaya) startLatLng = {lat: lokasiSaya.lat, lng: lokasiSaya.lng};
+    if(!startLatLng) startLatLng = {lat: mataram[0], lng: mataram[1]};
+    mapPickerObj.setView([startLatLng.lat, startLatLng.lng], 15);
+    updatePickerAlamat(startLatLng.lat, startLatLng.lng);
+
+    if(navigator.geolocation){
+      navigator.geolocation.getCurrentPosition((pos)=>{
+        if(!jemputLatLng && !antarLatLng){
+          mapPickerObj.setView([pos.coords.latitude, pos.coords.longitude], 16);
+        }
+      }, ()=>{}, {enableHighAccuracy:true, timeout:5000});
+    }
+  }, 100);
+}
+
+function tutupMapPicker(){
+  document.getElementById('mapPickerBox').classList.remove('open');
+  document.body.style.overflow = '';
+  if(pickerAbort){ pickerAbort.abort(); pickerAbort = null; }
+}
+
+function updatePickerAlamat(lat, lng){
+  pickerLatLng = {lat, lng};
+  document.getElementById('pickerKoordinat').innerText = lat.toFixed(6) + ', ' + lng.toFixed(6);
+  document.getElementById('pickerAlamat').innerText = 'Membaca alamat...';
+
+  clearTimeout(pickerDebounce);
+  if(pickerAbort) pickerAbort.abort();
+
+  pickerDebounce = setTimeout(async ()=>{
+    pickerAbort = new AbortController();
+    try {
+      let res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=id`, {signal: pickerAbort.signal});
+      let data = await res.json();
+      let addr = data.address || {};
+      let parts = [];
+      if(data.name) parts.push(data.name);
+      if(addr.road && data.name !== addr.road) parts.push(addr.road);
+      if(addr.suburb) parts.push(addr.suburb);
+      if(addr.city_district) parts.push(addr.city_district);
+      if(addr.city) parts.push(addr.city);
+      if(addr.state) parts.push(addr.state);
+      let alamat = parts.length > 0
+        ? parts.join(', ')
+        : (data.display_name ? data.display_name.split(',').slice(0,4).join(', ') : 'Lokasi di peta');
+      pickerAlamatText = alamat;
+      document.getElementById('pickerAlamat').innerText = alamat;
+    } catch(e) {
+      if(e.name === 'AbortError') return;
+      pickerAlamatText = `Lokasi Pin (${lat.toFixed(5)}, ${lng.toFixed(5)})`;
+      document.getElementById('pickerAlamat').innerText = pickerAlamatText + ' (alamat otomatis gagal)';
+    } finally {
+      pickerAbort = null;
+    }
+  }, 700);
+}
+
+function konfirmasiPicker(){
+  if(!pickerLatLng) return toast('Pilih lokasi dulu di peta!', 'err');
+  let alamat = pickerAlamatText || `Lokasi Pin (${pickerLatLng.lat.toFixed(5)}, ${pickerLatLng.lng.toFixed(5)})`;
+  if(pickerMode === 'jemput'){
+    document.getElementById('jemput').value = alamat;
+    jemputLatLng = pickerLatLng;
+    if(map){
+      if(markerJemput) map.removeLayer(markerJemput);
+      markerJemput = L.marker([pickerLatLng.lat, pickerLatLng.lng]).addTo(map).bindPopup('Jemput: ' + alamat).openPopup();
+      map.setView([pickerLatLng.lat, pickerLatLng.lng], 15);
+    }
+  } else {
+    document.getElementById('antar').value = alamat;
+    antarLatLng = pickerLatLng;
+    if(map){
+      if(markerAntar) map.removeLayer(markerAntar);
+      markerAntar = L.marker([pickerLatLng.lat, pickerLatLng.lng]).addTo(map).bindPopup('Antar: ' + alamat).openPopup();
+      map.setView([pickerLatLng.lat, pickerLatLng.lng], 15);
+    }
+  }
+  document.getElementById('lokasiStatus').innerText = 'OK - ' + (pickerMode === 'jemput' ? 'Jemput: ' : 'Antar: ') + alamat;
+  tutupMapPicker();
+  toast('Lokasi tersimpan!', 'ok');
+
+  if(pickerMode === 'jemput'){
+    setTimeout(()=>{
+      if(confirm('Jemput sudah terisi.\n\nMau pilih lokasi ANTAR juga sekarang?')) bukaMapPicker('antar');
+    }, 300);
+  }
+}
+
+function pakaiLokasiSayaDiPicker(){
+  if(!navigator.geolocation) return toast('GPS tidak aktif di HP ini!', 'err');
+  document.getElementById('pickerAlamat').innerText = 'Mencari GPS kamu...';
+  navigator.geolocation.getCurrentPosition((pos)=>{
+    mapPickerObj.setView([pos.coords.latitude, pos.coords.longitude], 17);
+    updatePickerAlamat(pos.coords.latitude, pos.coords.longitude);
+  }, ()=>{
+    toast('Gagal dapat GPS. Izinkan akses Lokasi!', 'err');
+  }, {enableHighAccuracy:true, timeout:10000});
+}
+
+async function cariDiPeta(){
+  let q = document.getElementById('cariDiPeta').value.trim();
+  if(!q) return toast('Ketik dulu yang mau dicari!', 'err');
+  document.getElementById('cariDiPeta').blur();
+  document.getElementById('pickerAlamat').innerText = 'Mencari: ' + q + '...';
+  try {
+    let res = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(q + ', Lombok, Indonesia')}&limit=1&accept-language=id`);
+    let data = await res.json();
+    if(data.length === 0){
+      toast('Tidak ketemu: ' + q, 'err');
+      return;
+    }
+    let lat = parseFloat(data[0].lat), lon = parseFloat(data[0].lon);
+    mapPickerObj.setView([lat, lon], 17);
+    updatePickerAlamat(lat, lon);
+  } catch(e) {
+    toast('Gagal cari. Cek internet kamu!', 'err');
+  }
+}
+
+async function pakaiLokasiSayaUntuk(mode){
+  if(!navigator.geolocation) return toast('GPS tidak aktif!', 'err');
+  document.getElementById('lokasiStatus').innerText = 'Mencari GPS kamu buat ' + (mode === 'jemput' ? 'JEMPUT' : 'ANTAR') + '...';
+  navigator.geolocation.getCurrentPosition(async (pos)=>{
+    let lat = pos.coords.latitude, lng = pos.coords.longitude;
+    lokasiSaya = {lat, lng};
+    let alamat = `Lokasi GPS (${lat.toFixed(5)}, ${lng.toFixed(5)})`;
+    try {
+      let res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=id`);
+      let data = await res.json();
+      let addr = data.address || {};
+      let parts = [];
+      if(data.name) parts.push(data.name);
+      if(addr.road) parts.push(addr.road);
+      if(addr.suburb) parts.push(addr.suburb);
+      if(addr.city) parts.push(addr.city);
+      alamat = parts.length > 0
+        ? parts.join(', ')
+        : (data.display_name ? data.display_name.split(',').slice(0,3).join(', ') : alamat);
+    } catch(e) {}
+    if(mode === 'jemput'){ document.getElementById('jemput').value = alamat; jemputLatLng = {lat, lng}; }
+    else { document.getElementById('antar').value = alamat; antarLatLng = {lat, lng}; }
+    document.getElementById('lokasiStatus').innerText = 'OK - ' + (mode === 'jemput' ? 'Jemput: ' : 'Antar: ') + alamat;
+    toast('Lokasi tersimpan!', 'ok');
+  }, ()=>{
+    toast('Gagal GPS. Izinkan akses Lokasi!', 'err');
+  }, {enableHighAccuracy:true, timeout:10000});
+}
+
+// ==========================================
+// QRIS
+// ==========================================
+async function pasteQris(){
+  let input = document.getElementById('kQris');
+  try {
+    if(navigator.clipboard && navigator.clipboard.readText){
+      let text = await navigator.clipboard.readText();
+      if(text && text.trim()){
+        input.value = text.trim();
+        input.focus();
+        previewQris(input.value);
+        toast('Link ditempel!', 'ok');
+        return;
+      }
+    }
+    throw new Error('clipboard kosong');
+  } catch(e) {
+    input.focus();
+    input.select();
+    toast('Tahan kolom 1 detik lalu TEMPEL', 'err');
+  }
+}
+
+function clearQris(){
+  document.getElementById('kQris').value = '';
+  document.getElementById('qrisPreview').style.display = 'none';
+  document.getElementById('kQris').focus();
+}
+
+function previewQris(val){
+  let v = (val || '').trim();
+  let box = document.getElementById('qrisPreview');
+  if(!v){ box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  let display = v.startsWith('http') ? v : (v.includes('.') ? 'https://' + v : v);
+  document.getElementById('qrisPreviewText').innerHTML = `<b style="color:#4ADE80">Link terdeteksi!</b><br>${display}`;
+  document.getElementById('qrisPreviewImgBox').innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(display)}" style="width:120px;border-radius:12px;margin-top:6px;background:#fff;padding:6px">`;
+}
+
+function testQris(){
+  let v = document.getElementById('kQris').value.trim();
+  if(!v) return toast('Isi link QRIS dulu!', 'err');
+  window.open(v.startsWith('http') ? v : 'https://' + v, '_blank');
+}
+
+async function copyQris(){
+  let v = document.getElementById('kQris').value.trim();
+  if(!v) return;
+  try {
+    await navigator.clipboard.writeText(v);
+    toast('Tersalin!', 'ok');
+  } catch(e) {
+    toast('Salin manual: ' + v, 'err');
+  }
+}
+
+function editQris(){
+  document.getElementById('kurirSudahLogin').style.display = 'none';
+  document.getElementById('kurirBelumLogin').style.display = 'block';
+  document.getElementById('kurirMenunggu').style.display = 'none';
+  document.getElementById('kurirDitolak').style.display = 'none';
+  if(kurirLogin){
+    document.getElementById('kNama').value = kurirLogin.nama || '';
+    document.getElementById('kWa').value = kurirLogin.wa || '';
+    document.getElementById('kKab').value = kurirLogin.kab || 'Kota Mataram';
+    updateKecamatanKurir();
+    document.getElementById('kKec').value = kurirLogin.kec || '';
+    document.getElementById('kPlat').value = kurirLogin.plat || '';
+    document.getElementById('kQris').value = kurirLogin.qris || '';
+    document.getElementById('kPin').value = kurirLogin.pin || '';
+    previewQris(kurirLogin.qris || '');
+  }
+  window.scrollTo({top:0, behavior:'smooth'});
+  toast('Edit QRIS: tempel link baru, lalu DAFTAR lagi.', 'ok');
+}
+
+// ==========================================
+// KURIR
+// ==========================================
+function validasiWA(wa){
+  let clean = wa.replace(/[^0-9]/g, '');
+  if(clean.startsWith('0')) clean = '62' + clean.substring(1);
+  if(clean.startsWith('62')) clean = clean;
+  return /^62\d{8,14}$/.test(clean);
+}
+
+function normalWA(wa){
+  let w = wa.replace(/[^0-9]/g, '');
+  if(w.startsWith('0')) w = '62' + w.substring(1);
+  if(!w.startsWith('62')) w = '62' + w;
+  return w;
+}
+
+function daftarKurir(){
+  let nama = document.getElementById('kNama').value.trim();
+  let wa = document.getElementById('kWa').value.trim();
+  let kab = document.getElementById('kKab').value;
+  let kec = document.getElementById('kKec').value;
+  let plat = document.getElementById('kPlat').value.trim();
+  let qris = document.getElementById('kQris').value.trim();
+  let pin = document.getElementById('kPin').value.trim();
+
+  if(!nama || !wa || !pin) return toast('Isi Nama, WA, dan PIN!', 'err');
+  if(!validasiWA(wa)) return toast('Nomor WA tidak valid!', 'err');
+  if(pin.length < 4) return toast('PIN minimal 4 karakter!', 'err');
+
+  let waNorm = normalWA(wa);
+  let lama = kurirs.find(k => k.wa === waNorm);
+
+  if(lama){
+    if(lama.pin != pin) return toast('Nomor sudah terdaftar, PIN salah!', 'err');
+    let statusLama = lama.status;
+    lama.nama = nama; lama.kab = kab; lama.kec = kec; lama.plat = plat; lama.qris = qris;
+    if(statusLama === 'ditolak' && !getAutoAcc()){ lama.status = 'menunggu'; lama.alasanTolak = ''; }
+    if(statusLama === 'ditolak' && getAutoAcc()){ lama.status = 'aktif'; lama.online = true; }
+    kurirLogin = lama;
+    simpan();
+    localStorage.setItem('okgass_login_final', JSON.stringify(kurirLogin));
+    toast(lama.status === 'aktif' ? 'Selamat datang lagi, ' + lama.nama + '!' : 'Data di-update! Status masih MENUNGGU.', 'ok');
+  } else {
+    let isAuto = getAutoAcc();
+    let baru = {
+      nama, wa: waNorm, kab, kec, plat, qris, pin,
+      online: isAuto ? true : false, penghasilan: 0, order: 0,
+      status: isAuto ? 'aktif' : 'menunggu',
+      tanggalDaftar: new Date().toLocaleString('id-ID')
+    };
+    kurirs.push(baru);
+    kurirLogin = baru;
+    if(isAuto && !kurirDipilih) kurirDipilih = baru;
+    simpan();
+    localStorage.setItem('okgass_login_final', JSON.stringify(kurirLogin));
+    toast(isAuto ? 'Pendaftaran berhasil! Langsung AKTIF.' : 'Pendaftaran terkirim! Menunggu ACC.', 'ok');
+  }
+  render();
+}
+
+function logoutKurir(){
+  localStorage.removeItem('okgass_login_final');
+  kurirLogin = null;
+  render();
+}
+
+function toggleOnline(){
+  if(!kurirLogin) return;
+  if(kurirLogin.status !== 'aktif') return toast('Kamu belum di-ACC Admin!', 'err');
+  kurirLogin.online = !kurirLogin.online;
+  let idx = kurirs.findIndex(k => k.wa === kurirLogin.wa);
+  if(idx >= 0) kurirs[idx].online = kurirLogin.online;
+  simpan();
+  localStorage.setItem('okgass_login_final', JSON.stringify(kurirLogin));
+  render();
+}
+
+function cekStatusKurir(){
+  if(!kurirLogin) return;
+  let fresh = kurirs.find(k => k.wa === kurirLogin.wa);
+  if(fresh){
+    kurirLogin = fresh;
+    localStorage.setItem('okgass_login_final', JSON.stringify(kurirLogin));
+  }
+  if(kurirLogin.status === 'aktif') toast('KAMU SUDAH DI-ACC!', 'ok');
+  else if(kurirLogin.status === 'ditolak') toast('Ditolak. Alasan: ' + (kurirLogin.alasanTolak || '-'), 'err');
+  else toast('MASIH MENUNGGU ACC.', 'err');
+  render();
+}
+
+function daftarUlangKurir(){
+  if(kurirLogin){
+    kurirs = kurirs.filter(k => k.wa !== kurirLogin.wa);
+    simpan();
+    kurirLogin = null;
+    localStorage.removeItem('okgass_login_final');
+  }
+  document.getElementById('kurirDitolak').style.display = 'none';
+  document.getElementById('kurirBelumLogin').style.display = 'block';
+  ['kNama','kWa','kPlat','kQris','kPin'].forEach(id => document.getElementById(id).value = '');
+  render();
+}
+
+// ==========================================
+// ADMIN
+// ==========================================
+function toggleAutoAcc(){
+  let baru = !getAutoAcc();
+  localStorage.setItem('okgass_auto_acc', baru ? '1' : '0');
+  if(baru){
+    kurirs.forEach(k => {
+      if(k.status === 'menunggu'){ k.status = 'aktif'; k.online = true; }
+    });
+    simpan();
+    toast('ACC Otomatis ON! Semua kurir menunggu langsung AKTIF.', 'ok');
+  } else {
+    toast('ACC Otomatis OFF.', 'ok');
+  }
+  render();
+}
+
+function accSemuaKurir(){
+  let menunggu = kurirs.filter(k => k.status === 'menunggu');
+  if(menunggu.length === 0) return toast('Tidak ada kurir yang menunggu.', 'err');
+  if(!confirm('ACC SEMUA ' + menunggu.length + ' kurir?')) return;
+  kurirs.forEach(k => {
+    if(k.status === 'menunggu'){
+      k.status = 'aktif'; k.online = true;
+      k.tanggalAcc = new Date().toLocaleString('id-ID');
+    }
+  });
+  simpan();
+  if(kurirLogin){
+    let f = kurirs.find(k => k.wa === kurirLogin.wa);
+    if(f){ kurirLogin = f; localStorage.setItem('okgass_login_final', JSON.stringify(f)); }
+  }
+  toast(menunggu.length + ' kurir di-ACC!', 'ok');
+  render();
+  showTab('pelanggan');
+}
+
+function accKurir(wa){
+  let k = kurirs.find(x => x.wa === wa);
+  if(!k) return;
+  if(!confirm('SETUJUI ' + k.nama + '?')) return;
+  k.status = 'aktif'; k.online = true;
+  k.tanggalAcc = new Date().toLocaleString('id-ID');
+  simpan();
+  if(kurirLogin && kurirLogin.wa === wa){
+    kurirLogin = k;
+    localStorage.setItem('okgass_login_final', JSON.stringify(kurirLogin));
+  }
+  toast(k.nama + ' DI-ACC!', 'ok');
+  render();
+}
+
+function tolakKurir(wa){
+  let k = kurirs.find(x => x.wa === wa);
+  if(!k) return;
+  let alasan = prompt('Alasan ditolak:', '');
+  if(!confirm('TOLAK ' + k.nama + '?')) return;
+  k.status = 'ditolak';
+  k.alasanTolak = alasan || 'Ditolak Admin';
+  simpan();
+  if(kurirLogin && kurirLogin.wa === wa){
+    kurirLogin = k;
+    localStorage.setItem('okgass_login_final', JSON.stringify(kurirLogin));
+  }
+  toast(k.nama + ' DITOLAK.', 'err');
+  render();
+}
+
+function nonaktifkanKurir(wa){
+  let k = kurirs.find(x => x.wa === wa);
+  if(!k) return;
+  if(!confirm('NONAKTIFKAN ' + k.nama + '?')) return;
+  k.status = 'menunggu'; k.online = false;
+  simpan();
+  if(kurirLogin && kurirLogin.wa === wa){
+    kurirLogin = k;
+    localStorage.setItem('okgass_login_final', JSON.stringify(kurirLogin));
+  }
+  toast(k.nama + ' di-nonaktifkan.', 'ok');
+  render();
+}
+
+function gantiPasswordAdmin(){
+  let lama = document.getElementById('passLama').value.trim();
+  let baru = document.getElementById('passBaru').value.trim();
+  let baru2 = document.getElementById('passBaru2').value.trim();
+  let info = document.getElementById('passInfo');
+
+  if(!lama || !baru || !baru2){ info.innerText = 'Isi semua!'; info.style.color = '#F87171'; return; }
+  if(lama !== getAdminPass()){ info.innerText = 'Password Lama salah!'; info.style.color = '#F87171'; return; }
+  if(baru.length < 4){ info.innerText = 'Password baru min 4 karakter!'; info.style.color = '#F87171'; return; }
+  if(baru !== baru2){ info.innerText = 'Konfirmasi tidak sama!'; info.style.color = '#F87171'; return; }
+
+  localStorage.setItem('okgass_admin_pass', baru);
+  document.getElementById('passLama').value = '';
+  document.getElementById('passBaru').value = '';
+  document.getElementById('passBaru2').value = '';
+  info.innerText = 'Password berhasil diganti!';
+  info.style.color = '#4ADE80';
+  toast('Password Admin diganti!', 'ok');
+}
+
+function resetPasswordAdmin(){
+  if(!confirm('RESET password ke 1234?')) return;
+  localStorage.setItem('okgass_admin_pass', DEFAULT_ADMIN_PASS);
+  document.getElementById('passInfo').innerText = 'Password di-reset ke default.';
+  document.getElementById('passInfo').style.color = '#4ADE80';
+  toast('Password di-reset ke 1234', 'ok');
+}
+
+function loginAdmin(){
+  let pin = document.getElementById('pinAdmin').value.trim();
+  if(pin !== getAdminPass()) return toast('Password Admin salah!', 'err');
+  adminLogin = true;
+  localStorage.setItem('okgass_admin_login', '1');
+  document.getElementById('adminContent').style.display = 'block';
+  document.getElementById('adminLoginBox').style.display = 'none';
+  document.getElementById('adminSudahLogin').style.display = 'block';
+  let menunggu = kurirs.filter(k => k.status === 'menunggu').length;
+  toast('Admin terbuka! ' + menunggu + ' kurir menunggu ACC.', 'ok');
+  render();
+}
+
+function logoutAdmin(){
+  adminLogin = false;
+  localStorage.removeItem('okgass_admin_login');
+  document.getElementById('adminContent').style.display = 'none';
+  document.getElementById('adminLoginBox').style.display = 'block';
+  document.getElementById('adminSudahLogin').style.display = 'none';
+  document.getElementById('pinAdmin').value = '';
+  render();
+}
+
+// MASTER RESET
+function bukaMasterReset(){
+  document.getElementById('masterResetModal').classList.add('open');
+  document.getElementById('kodeMaster').value = '';
+  setTimeout(()=>document.getElementById('kodeMaster').focus(), 100);
+}
+function tutupMasterReset(){
+  document.getElementById('masterResetModal').classList.remove('open');
+}
+function prosesMasterReset(){
+  let kode = document.getElementById('kodeMaster').value.trim();
+  if(kode !== MASTER_CODE){
+    toast('Kode master salah!', 'err');
+    return;
+  }
+  localStorage.setItem('okgass_admin_pass', DEFAULT_ADMIN_PASS);
+  tutupMasterReset();
+  toast('Password di-reset ke 1234. Silakan login.', 'ok');
+}
+
+// ==========================================
+// WILAYAH & ORDER
+// ==========================================
+function updateKecamatan(){
+  let kab = document.getElementById('kabTujuan').value;
+  document.getElementById('kecamatan').innerHTML = DATA_WILAYAH[kab].map(([kec, ongkir]) =>
+    `<option value="${ongkir}">${kec} - Rp ${ongkir.toLocaleString('id-ID')}</option>`
+  ).join('');
+  hitung();
+}
+
+function updateKecamatanKurir(){
+  let kab = document.getElementById('kKab').value;
+  document.getElementById('kKec').innerHTML = DATA_WILAYAH[kab].map(([kec]) => `<option>${kec}</option>`).join('');
+}
+
+function cariLokasiSaya(){
+  document.getElementById('lokasiStatus').innerText = 'Mendeteksi...';
+  if(!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(function(pos){
+    lokasiSaya = {lat: pos.coords.latitude, lng: pos.coords.longitude};
+    document.getElementById('lokasiStatus').innerText = 'Lokasi: ' + lokasiSaya.lat.toFixed(5) + ', ' + lokasiSaya.lng.toFixed(5);
+    document.getElementById('kurirLokasiTxt').innerText = 'Posisi: ' + lokasiSaya.lat.toFixed(5) + ', ' + lokasiSaya.lng.toFixed(5);
+    if(map){
+      map.setView([lokasiSaya.lat, lokasiSaya.lng], 15);
+      if(markerSaya) map.removeLayer(markerSaya);
+      markerSaya = L.circleMarker([lokasiSaya.lat, lokasiSaya.lng], {color:'#3b82f6', fillColor:'#3b82f6', fillOpacity:.9, radius:10}).addTo(map).bindPopup('Kamu di sini').openPopup();
+    }
+    if(mapKurir){
+      mapKurir.setView([lokasiSaya.lat, lokasiSaya.lng], 14);
+      if(markerSayaKurir) mapKurir.removeLayer(markerSayaKurir);
+      markerSayaKurir = L.circleMarker([lokasiSaya.lat, lokasiSaya.lng], {color:'#3b82f6', fillColor:'#3b82f6', fillOpacity:.9, radius:12}).addTo(mapKurir).bindPopup('Kamu di sini');
+    }
+  }, ()=>{
+    document.getElementById('lokasiStatus').innerText = 'Gagal, izinkan GPS.';
+  }, {enableHighAccuracy:true, timeout:10000});
+}
+
+function initMaps(){
+  if(!map){
+    map = L.map('map').setView(mataram, 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'© OSM'}).addTo(map);
+    map.on('click', function(e){
+      if(jemputLatLng && !antarLatLng){
+        antarLatLng = e.latlng;
+        if(markerAntar) map.removeLayer(markerAntar);
+        markerAntar = L.marker(e.latlng).addTo(map).bindPopup('Antar').openPopup();
+      } else {
+        jemputLatLng = e.latlng;
+        if(markerJemput) map.removeLayer(markerJemput);
+        markerJemput = L.marker(e.latlng).addTo(map).bindPopup('Jemput').openPopup();
+      }
+    });
+  }
+  if(!mapKurir){
+    mapKurir = L.map('mapKurir').setView(mataram, 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'© OSM'}).addTo(mapKurir);
+  }
+}
+
+function setBayar(b){
+  if(b === 'QRIS' && !kurirDipilih){
+    return toast('Pilih kurir dulu untuk QRIS!', 'err');
+  }
+  bayar = b;
+  document.getElementById('bCOD').classList.toggle('active', b === 'COD');
+  document.getElementById('bQRIS').classList.toggle('active', b === 'QRIS');
+  if(b === 'QRIS' && kurirDipilih){
+    document.getElementById('qrisBox').style.display = 'block';
+    document.getElementById('qrisNama').innerText = 'QRIS a.n ' + kurirDipilih.nama + ' - ' + kurirDipilih.wa;
+    let qrisLink = (kurirDipilih.qris || '').trim();
+    let qrData = qrisLink ? (qrisLink.startsWith('http') ? qrisLink : 'https://' + qrisLink) : 'QRIS-' + kurirDipilih.nama + '-' + kurirDipilih.wa;
+    document.getElementById('qrisImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=' + encodeURIComponent(qrData);
+    let linkBox = document.getElementById('qrisLinkBox');
+    if(qrisLink){
+      linkBox.innerHTML = `<a href="${qrData}" target="_blank" style="display:inline-block;background:#22C55E;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none">BAYAR VIA DANA / QRIS</a><br><small style="color:var(--muted);word-break:break-all">${qrData}</small>`;
+    } else {
+      linkBox.innerHTML = `<small style="color:var(--muted)">Kurir belum pasang link DANA.</small>`;
+    }
+  } else {
+    document.getElementById('qrisBox').style.display = 'none';
+  }
+}
+
+function hitung(){
+  let ongkir = parseInt(document.getElementById('kecamatan').value || 10000);
+  let harga = parseInt(document.getElementById('harga').value) || 0;
+  document.getElementById('tOngkir').innerText = 'Rp ' + ongkir.toLocaleString('id-ID');
+  document.getElementById('tTotal').innerText = 'Rp ' + (ongkir + harga).toLocaleString('id-ID');
+  let kecEl = document.getElementById('kecamatan');
+  document.getElementById('tWilayah').innerText = 'Dari Mataram ke: ' + document.getElementById('kabTujuan').value + ' - ' + (kecEl.options[kecEl.selectedIndex] ? kecEl.options[kecEl.selectedIndex].text : '-');
+  return {ongkir, total: ongkir + harga};
+}
+
+function pilihKurir(i){
+  let aktif = kurirs.filter(k => k.status === 'aktif');
+  kurirDipilih = aktif[i];
+  if(bayar === 'QRIS') setBayar('QRIS');
+  render();
+}
+
+function order(){
+  let aktif = kurirs.filter(k => k.status === 'aktif');
+  if(!kurirDipilih || aktif.length === 0){
+    let menunggu = kurirs.filter(k => k.status === 'menunggu').length;
+    if(kurirs.length > 0 && menunggu > 0){
+      return toast('Belum bisa order! ' + menunggu + ' kurir masih menunggu ACC.', 'err');
+    }
+    return toast('Belum ada kurir AKTIF!', 'err');
+  }
+  if(kurirDipilih.status !== 'aktif') return toast('Kurir ini belum di-ACC Admin!', 'err');
+
+  let nama = document.getElementById('nama').value.trim();
+  let barang = document.getElementById('barang').value.trim();
+  let jemput = document.getElementById('jemput').value.trim();
+  let antar = document.getElementById('antar').value.trim();
+  if(!nama || !barang || !jemput || !antar){
+    return toast('Isi dulu: Nama, Barang, Jemput, Antar!', 'err');
+  }
+
+  let jenis = document.getElementById('jenis').value;
+  let kab = document.getElementById('kabTujuan').value;
+  let kecTxt = document.getElementById('kecamatan').options[document.getElementById('kecamatan').selectedIndex].text;
+  let h = hitung();
+  let harga = document.getElementById('harga').value || 0;
+  let kode = 'OK' + Date.now().toString().slice(-6);
+
+  let mapsJemput = jemputLatLng ? `https://www.google.com/maps?q=${jemputLatLng.lat},${jemputLatLng.lng}` : `https://www.google.com/maps?q=${encodeURIComponent(jemput)}`;
+  let mapsAntar = antarLatLng ? `https://www.google.com/maps?q=${antarLatLng.lat},${antarLatLng.lng}` : `https://www.google.com/maps?q=${encodeURIComponent(antar)}`;
+
+  if(!confirm(`Order ke ${kurirDipilih.nama}?\n\nTotal: Rp ${h.total.toLocaleString('id-ID')}\nBayar: ${bayar}\n\nLanjut?`)) return;
+
+  let o = {
+    id: Date.now(), kode, nama, barang, jenis, jemput, antar, kab, kec: kecTxt,
+    ongkir: h.ongkir, total: h.total, harga, bayar,
+    catatan: document.getElementById('catatan').value,
+    kurir: kurirDipilih.nama, kurirWa: kurirDipilih.wa,
+    status: 'baru',
+    waktu: new Date().toLocaleString('id-ID', {hour:'2-digit', minute:'2-digit', day:'numeric', month:'short'})
+  };
+
+  orders.unshift(o);
+  if(!simpan()){ orders.shift(); return; }
+
+  let waKurir = normalWA(kurirDipilih.wa);
+  let pesan = `Halo ${kurirDipilih.nama}! Saya mau order.%0A%0A` +
+    `Kode: ${kode}%0A` +
+    `Nama: ${nama}%0A` +
+    `${jenis} - ${barang}%0A` +
+    `Jemput: ${jemput}%0A` +
+    `Maps Jemput: ${mapsJemput}%0A` +
+    `Antar: ${antar}%0A` +
+    `Maps Antar: ${mapsAntar}%0A` +
+    `Catatan: ${o.catatan || '-'}%0A` +
+    `Harga Barang: Rp ${Number(harga).toLocaleString('id-ID')}%0A` +
+    `Ongkir: Rp ${h.ongkir.toLocaleString('id-ID')}%0A` +
+    `Bayar: ${bayar}${bayar === 'QRIS' && kurirDipilih.qris ? '%0AQRIS DANA: ' + encodeURIComponent(kurirDipilih.qris) : ''}%0A` +
+    `TOTAL: Rp ${h.total.toLocaleString('id-ID')}`;
+
+  window.open('https://wa.me/' + waKurir + '?text=' + pesan, '_blank');
+  toast('Order ' + kode + ' terkirim ke ' + kurirDipilih.nama + '!', 'ok');
+  render();
+}
+
+function ubahStatus(id, st){
+  let o = orders.find(x => x.id == id);
+  if(!o) return;
+  o.status = st;
+  simpan();
+  render();
+  if(st === 'otw') toast('Order ' + o.kode + ' OTW!', 'ok');
+  if(st === 'selesai'){
+    toast('Order ' + o.kode + ' selesai! +Rp ' + o.ongkir.toLocaleString('id-ID'), 'ok');
+    if(kurirLogin){
+      kurirLogin.order = (kurirLogin.order || 0) + 1;
+      kurirLogin.penghasilan = (kurirLogin.penghasilan || 0) + o.ongkir;
+      let idx = kurirs.findIndex(k => k.wa === kurirLogin.wa);
+      if(idx >= 0) kurirs[idx] = kurirLogin;
+      simpan();
+      localStorage.setItem('okgass_login_final', JSON.stringify(kurirLogin));
+    }
+  }
+  if(st === 'batal') toast('Order ' + o.kode + ' dibatalkan.', 'err');
+}
+
+function bukaMaps(id){
+  let o = orders.find(x => x.id == id) || orders[0];
+  if(!o) return toast('Belum ada order!', 'err');
+  window.open('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(o.antar), '_blank');
+}
+
+function chatKurir(wa){
+  let w = normalWA(wa);
+  window.open('https://wa.me/' + w + '?text=Halo, mau tanya orderan Kuririn Aja', '_blank');
+}
+
+function hapusKurir(wa){
+  if(!confirm('Hapus kurir ini?')) return;
+  kurirs = kurirs.filter(k => k.wa !== wa);
+  if(kurirLogin && kurirLogin.wa === wa){
+    kurirLogin = null;
+    localStorage.removeItem('okgass_login_final');
+  }
+  if(kurirDipilih && kurirDipilih.wa === wa){
+    kurirDipilih = kurirs.find(k => k.status === 'aktif') || null;
+  }
+  simpan();
+  render();
+  toast('Kurir dihapus.', 'ok');
+}
+
+function hapusSemuaKurir(){
+  if(!adminLogin) return;
+  if(!confirm('HAPUS SEMUA KURIR?')) return;
+  kurirs = []; kurirDipilih = null; kurirLogin = null;
+  localStorage.removeItem('okgass_login_final');
+  simpan();
+  render();
+}
+
+function hapusSemuaOrder(){
+  if(!adminLogin) return;
+  if(!confirm('HAPUS SEMUA ORDER?')) return;
+  orders = [];
+  simpan();
+  render();
+}
+
+// ==========================================
+// RENDER
+// ==========================================
+function render(){
+  let aktif = kurirs.filter(k => k.status === 'aktif');
+  let menunggu = kurirs.filter(k => k.status === 'menunggu');
+  let ditolak = kurirs.filter(k => k.status === 'ditolak');
+
+  if((!kurirDipilih || kurirDipilih.status !== 'aktif') && aktif.length > 0) kurirDipilih = aktif[0];
+  if(aktif.length === 0) kurirDipilih = null;
+
+  document.getElementById('jmlKurirHeader').innerText = aktif.length;
+  document.getElementById('jumlahKurir').innerText = kurirs.length;
+  document.getElementById('kurirOnlineCount').innerText = aktif.filter(k => k.online).length + ' Online • ' + aktif.length + ' Aktif';
+  document.getElementById('jmlMenunggu').innerText = menunggu.length;
+
+  let sw = document.getElementById('switchAutoAcc');
+  if(sw) sw.classList.toggle('on', getAutoAcc());
+  document.getElementById('autoAccInfo').innerText = getAutoAcc() ? 'ON - Kurir baru langsung AKTIF.' : 'OFF - Kurir baru harus di-ACC manual.';
+
+  document.getElementById('debugOrder').innerHTML = `Total: <b>${kurirs.length}</b> • Aktif: <b style="color:#4ADE80">${aktif.length}</b> • Menunggu: <b style="color:#F59E0B">${menunggu.length}</b><br>Kurir dipilih: <b>${kurirDipilih ? kurirDipilih.nama + ' (OK)' : 'BELUM ADA'}</b>`;
+
+  // ADMIN
+  if(adminLogin){
+    document.getElementById('adminMenungguList').innerHTML = menunggu.length === 0
+      ? '<p class="small">Tidak ada yang menunggu.</p>'
+      : menunggu.map(k => `
+        <div style="background:#14141E;border:1px solid rgba(245,158,11,.4);border-radius:16px;padding:12px;margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><b>${k.nama}</b><span class="badge menunggu">MENUNGGU</span></div>
+          <small>WA: ${k.wa} • Motor: ${k.plat || '-'}<br>${k.kab} - ${k.kec}</small><br>
+          <div class="flex" style="margin-top:10px">
+            <button style="background:#22C55E;color:#fff" onclick="accKurir('${k.wa}')">SETUJUI</button>
+            <button style="background:#EF4444;color:#fff" onclick="tolakKurir('${k.wa}')">TOLAK</button>
+            <button style="background:#25D366;color:#fff" onclick="chatKurir('${k.wa}')">WA</button>
+          </div>
+        </div>`).join('');
+
+    let totalOngkir = orders.filter(o => o.status == 'selesai').reduce((a, b) => a + b.ongkir, 0);
+    document.getElementById('adminStat').innerHTML = `Total Kurir: <b>${kurirs.length}</b> (Aktif: <b>${aktif.length}</b> • Menunggu: <b>${menunggu.length}</b>)<br>Online: <b>${aktif.filter(k => k.online).length}</b><br>Total Order: <b>${orders.length}</b> • Selesai: <b>${orders.filter(o => o.status == 'selesai').length}</b><br>Total Ongkir: <b>Rp ${totalOngkir.toLocaleString('id-ID')}</b>`;
+
+    document.getElementById('adminKurirList').innerHTML = kurirs.map(k => {
+      let badge = k.status === 'aktif' ? '<span class="badge aktif">AKTIF</span>' : k.status === 'menunggu' ? '<span class="badge menunggu">MENUNGGU</span>' : '<span class="badge ditolak">DITOLAK</span>';
+      let btnAcc = k.status !== 'aktif' ? `<button onclick="accKurir('${k.wa}')" style="border:0;background:#22C55E;color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;font-family:inherit">ACC</button> ` : '';
+      let btnNon = k.status === 'aktif' ? `<button onclick="nonaktifkanKurir('${k.wa}')" style="border:0;background:#F59E0B;color:#000;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;font-family:inherit">Nonaktif</button> ` : '';
+      return `<div style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #333;padding:10px 0"><span><b>${k.nama}</b> ${badge}<br><small>${k.wa} • ${k.kab} - ${k.kec} • ${k.online ? 'ONLINE' : 'OFFLINE'}</small></span><span style="white-space:nowrap">${btnAcc}${btnNon}<button onclick="hapusKurir('${k.wa}')" style="border:0;background:#EF4444;color:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-family:inherit">Hapus</button></span></div>`;
+    }).join('') || 'Belum ada kurir.';
+
+    document.getElementById('adminOrderList').innerHTML = orders.map(o => `• ${o.kode} - ${o.barang} - ${o.kurir} - ${o.status} - Rp ${o.total.toLocaleString('id-ID')} - ${o.bayar}`).join('<br>') || 'Belum ada order.';
+    document.getElementById('adminContent').style.display = 'block';
+    document.getElementById('adminLoginBox').style.display = 'none';
+    document.getElementById('adminSudahLogin').style.display = 'block';
+  } else {
+    document.getElementById('adminContent').style.display = 'none';
+  }
+
+  // LIST KURIR UNTUK PELANGGAN
+  let filter = document.getElementById('filterKab').value;
+  let filteredAktif = filter == 'Semua' ? aktif : aktif.filter(k => k.kab === filter);
+
+  if(aktif.length === 0){
+    document.getElementById('listKurirPelanggan').innerHTML = menunggu.length > 0
+      ? `<div class="empty">${menunggu.length} kurir menunggu ACC.<br><small>Buka ADMIN dan ACC SEMUA.</small><br><br><button style="padding:10px 18px;border:0;border-radius:999px;background:#22C55E;color:#fff;font-weight:700;cursor:pointer;font-family:inherit" onclick="showTab('admin')">BUKA ADMIN</button></div>`
+      : `<div class="empty">Belum ada kurir AKTIF.<br><br><button style="padding:10px 18px;border:0;border-radius:999px;background:#22C55E;color:#fff;font-weight:700;cursor:pointer;font-family:inherit" onclick="showTab('kurir')">DAFTAR JADI KURIR</button></div>`;
+    document.getElementById('infoKurirKosong').innerText = menunggu.length > 0 ? menunggu.length + ' kurir menunggu ACC.' : 'Belum ada kurir AKTIF.';
+    document.getElementById('tKurirPilih').innerText = 'Kurir: Belum ada kurir AKTIF';
+    document.getElementById('btnOrder').disabled = true;
+    document.getElementById('btnOrder').innerHTML = '<svg><use href="#i-clock"/></svg> BELUM ADA KURIR AKTIF';
+    document.getElementById('listKurirAdmin').innerHTML = kurirs.length === 0 ? '<span class="small">Belum ada kurir.</span>' : kurirs.map(k => `• ${k.nama} - ${k.wa} - <b>${k.status.toUpperCase()}</b>`).join('<br>');
+  } else {
+    document.getElementById('listKurirPelanggan').innerHTML = filteredAktif.map((k) => {
+      let idxAktif = aktif.indexOf(k);
+      let isPilih = kurirDipilih && kurirDipilih.wa === k.wa;
+      return `<div class="kurirCard ${isPilih ? 'selected' : ''}" onclick="pilihKurir(${idxAktif})">
+        <div class="avatar">${k.nama.charAt(0)}</div>
+        <div style="flex:1"><b>${k.nama} ${isPilih ? '(OK)' : ''} <span class="badge aktif">TERVERIFIKASI</span></b><br><small>${k.kab} - ${k.kec} • ${k.plat || ''}</small><br><small>WA: ${k.wa} • ${k.order || 0} order</small></div>
+        <span style="background:${k.online ? '#22C55E' : '#555'};color:#fff;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700">${k.online ? 'ONLINE' : 'OFFLINE'}</span>
+      </div>`;
+    }).join('') || '<p class="small">Belum ada kurir AKTIF di kabupaten ini.</p>';
+    document.getElementById('infoKurirKosong').innerText = 'Pilih kurir terverifikasi.';
+    if(kurirDipilih) document.getElementById('tKurirPilih').innerText = 'Kurir: ' + kurirDipilih.nama + ' (' + kurirDipilih.kab + ' - ' + kurirDipilih.kec + ')';
+    document.getElementById('btnOrder').disabled = false;
+    document.getElementById('btnOrder').innerHTML = '<svg><use href="#i-whatsapp"/></svg> ORDER KE KURIR INI VIA WA';
+    document.getElementById('listKurirAdmin').innerHTML = kurirs.map(k => `• ${k.nama} - ${k.wa} - <b>${k.status.toUpperCase()}</b>`).join('<br>');
+  }
+
+  // ORDER LIST
+  let myHtml = '';
+  orders.forEach(o => {
+    let badge = o.status == 'baru' ? '<span class="badge baru">BARU</span>' : o.status == 'otw' ? '<span class="badge otw">OTW</span>' : o.status == 'selesai' ? '<span class="badge selesai">SELESAI</span>' : '<span class="badge batal">BATAL</span>';
+    myHtml += `<div style="background:#14141E;border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:10px;border-left:4px solid #22C55E"><div style="display:flex;justify-content:space-between">${badge}<small style="color:var(--muted)">${o.waktu}</small></div><br><b>${o.kode} - ${o.jenis} - ${o.barang}</b><br><small>Kurir: ${o.kurir} • ${o.bayar}</small><br>Jemput: ${o.jemput}<br>Antar: ${o.antar} (${o.kab} - ${o.kec})<br><small>Catatan: ${o.catatan || '-'}</small><br>Ongkir Rp ${o.ongkir.toLocaleString('id-ID')} • Total <b>Rp ${o.total.toLocaleString('id-ID')}</b><br><br><div class="flex"><button style="background:#25D366;color:#fff" onclick="chatKurir('${o.kurirWa}')">Chat Kurir</button><button style="background:#333;color:#fff" onclick="bukaMaps(${o.id})">Maps</button></div></div>`;
+  });
+  document.getElementById('myOrders').innerHTML = myHtml || '<p class="small">Belum ada order.</p>';
+  document.getElementById('myOrdersHome').innerHTML = myHtml || '<p class="small">Belum ada order.</p>';
+
+  // KURIR VIEW
+  document.getElementById('kurirBelumLogin').style.display = 'none';
+  document.getElementById('kurirMenunggu').style.display = 'none';
+  document.getElementById('kurirDitolak').style.display = 'none';
+  document.getElementById('kurirSudahLogin').style.display = 'none';
+
+  if(!kurirLogin){
+    document.getElementById('kurirBelumLogin').style.display = 'block';
+  } else if(kurirLogin.status === 'menunggu'){
+    document.getElementById('kurirMenunggu').style.display = 'block';
+    document.getElementById('menungguInfo').innerHTML = `<b>${kurirLogin.nama}</b> - ${kurirLogin.wa}<br>${kurirLogin.kab} - ${kurirLogin.kec} • ${kurirLogin.plat}`;
+  } else if(kurirLogin.status === 'ditolak'){
+    document.getElementById('kurirDitolak').style.display = 'block';
+    document.getElementById('ditolakInfo').innerHTML = `<b>${kurirLogin.nama}</b><br>Alasan: ${kurirLogin.alasanTolak || 'Ditolak Admin'}`;
+  } else {
+    document.getElementById('kurirSudahLogin').style.display = 'block';
+    document.getElementById('haloKurir').innerText = 'Halo, ' + kurirLogin.nama + '!';
+    document.getElementById('infoKurir').innerText = 'WA: ' + kurirLogin.wa + ' • ' + kurirLogin.kab + ' - ' + kurirLogin.kec + ' • ' + kurirLogin.plat;
+    document.getElementById('kurirQrisInfo').innerHTML = kurirLogin.qris
+      ? `<div style="background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);border-radius:12px;padding:10px;font-size:12px"><b>QRIS DANA Aktif</b><br><span style="word-break:break-all;color:var(--muted)">${kurirLogin.qris}</span></div>`
+      : `<div style="background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);border-radius:12px;padding:10px;font-size:12px"><b>QRIS Belum Dipasang</b></div>`;
+    document.getElementById('statusOnline').innerText = kurirLogin.online ? 'ONLINE' : 'OFFLINE';
+
+    let myOrdersKurir = orders.filter(o => o.kurirWa == kurirLogin.wa);
+    document.getElementById('sBaru').innerText = myOrdersKurir.filter(o => o.status == 'baru').length;
+    document.getElementById('sOtw').innerText = myOrdersKurir.filter(o => o.status == 'otw').length;
+    document.getElementById('sSelesai').innerText = myOrdersKurir.filter(o => o.status == 'selesai').length;
+    document.getElementById('sUang').innerText = 'Rp ' + (kurirLogin.penghasilan || 0).toLocaleString('id-ID');
+
+    let kurHtml = '';
+    myOrdersKurir.forEach(o => {
+      let badge = o.status == 'baru' ? '<span class="badge baru">BARU</span>' : o.status == 'otw' ? '<span class="badge otw">OTW</span>' : o.status == 'selesai' ? '<span class="badge selesai">SELESAI</span>' : '<span class="badge batal">BATAL</span>';
+      let btns = '';
+      if(o.status == 'baru') btns = `<div class="flex"><button style="background:#22C55E;color:#fff" onclick="ubahStatus(${o.id},'otw')">TERIMA</button><button style="background:#EF4444;color:#fff" onclick="ubahStatus(${o.id},'batal')">Tolak</button></div>`;
+      if(o.status == 'otw') btns = `<div class="flex"><button style="background:#3B82F6;color:#fff" onclick="bukaMaps(${o.id})">NAVIGASI</button><button style="background:#22C55E;color:#fff" onclick="ubahStatus(${o.id},'selesai')">SAMPAI</button></div>`;
+      kurHtml += `<div style="background:#14141E;border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:10px;border-left:4px solid #22C55E">${badge} <b>${o.kode}</b> - ${o.waktu}<br><b>${o.jenis} - ${o.barang}</b><br><small>${o.nama} • ${o.bayar} • ${o.catatan || '-'}</small><br>Jemput: ${o.jemput}<br>Antar: ${o.antar}<br>Ongkir Rp ${o.ongkir.toLocaleString('id-ID')} • Total <b>Rp ${o.total.toLocaleString('id-ID')}</b><br><br>${btns}</div>`;
+    });
+    document.getElementById('kurirOrders').innerHTML = kurHtml || '<p class="small">Belum ada order masuk.</p>';
+    document.getElementById('riwayat').innerHTML = myOrdersKurir.filter(o => o.status == 'selesai').map(o => `${o.kode} - ${o.barang} - Rp ${o.ongkir.toLocaleString('id-ID')} • ${o.bayar}`).join('<br>') || 'Belum ada yang selesai.';
+  }
+}
+
+// ==========================================
+// INIT
+// ==========================================
+window.addEventListener('load', function(){
+  loadData();
+  initMaps();
+  updateKecamatan();
+  updateKecamatanKurir();
+  hitung();
+  render();
+
+  document.getElementById('kKab').addEventListener('change', updateKecamatanKurir);
+
+  if(adminLogin){
+    document.getElementById('adminContent').style.display = 'block';
+    document.getElementById('adminLoginBox').style.display = 'none';
+    document.getElementById('adminSudahLogin').style.display = 'block';
+  }
+
+  setTimeout(()=>{ cariLokasiSaya(); }, 800);
+
+  // Register service worker (kalau ada)
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW failed', err));
+    });
+  }
+});
+</script>
+</body>
+</html>

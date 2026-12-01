@@ -17,74 +17,79 @@
 <style>
 *{box-sizing:border-box;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 :root{--bg:#07070D;--card:rgba(255,255,255,.06);--border:rgba(255,255,255,.1);--green:#22C55E;--muted:#A1A1AA;--blue:#3B82F6;--amber:#F59E0B;--red:#EF4444}
-body{margin:0;background:var(--bg);color:#fff;padding-bottom:120px;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:#fff;padding-bottom:175px;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 320px at 0% 0%,rgba(34,197,94,.28),transparent 60%),radial-gradient(520px 300px at 100% 15%,rgba(6,182,212,.2),transparent 60%);pointer-events:none;z-index:0}
-header{position:sticky;top:0;z-index:100;background:rgba(7,7,13,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 16px}
+header{position:sticky;top:0;z-index:100;background:rgba(7,7,13,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 16px}
 .hTop{max-width:580px;margin:auto;display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#22C55E,#06B6D4);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(34,197,94,.45);flex-shrink:0}
-.logo svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.hTop h1{margin:0;font-size:20px;line-height:1}.hTop h1 span{color:#22C55E}.hTop small{color:var(--muted);font-size:11px}
-.pill{margin-left:auto;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.35);color:#4ADE80;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#22C55E,#06B6D4);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(34,197,94,.45);flex-shrink:0}
+.logo svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hTop h1{margin:0;font-size:19px;line-height:1}.hTop h1 span{color:#22C55E}.hTop small{color:var(--muted);font-size:11px}
+.pill{margin-left:auto;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.35);color:#4ADE80;padding:6px 11px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .pill svg{width:12px;height:12px;fill:#4ADE80}
-.wrap{max-width:580px;margin:auto;padding:14px;position:relative;z-index:1}
-.card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:16px;margin-bottom:12px;backdrop-filter:blur(20px)}
-.hero{background:linear-gradient(135deg,#22C55E,#06B6D4 60%,#0EA5E9);border:0;padding:20px;position:relative;overflow:hidden}
+.wrap{max-width:580px;margin:auto;padding:12px;position:relative;z-index:1}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:14px;margin-bottom:10px;backdrop-filter:blur(20px)}
+.hero{background:linear-gradient(135deg,#22C55E,#06B6D4 60%,#0EA5E9);border:0;padding:18px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-30px;bottom:-30px;width:160px;height:160px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5'%3E%3Ccircle cx='5.5' cy='17.5' r='2.5'/%3E%3Ccircle cx='18.5' cy='17.5' r='2.5'/%3E%3Cpath d='M15 6h2l2 6h-9V6zM8 17.5H5.5V13h8M8 6H5l-2 6'/%3E%3C/svg%3E") no-repeat center/contain;opacity:.18;transform:rotate(-8deg)}
-.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700}
 .chip svg{width:12px;height:12px;fill:#fff}
-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
-input,select{width:100%;padding:13px;background:#14141E;color:#fff;border:1px solid var(--border);border-radius:14px;margin:6px 0 10px;font-size:14px;outline:none;font-family:inherit}
+label{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.4px;text-transform:uppercase;display:block}
+input,select{width:100%;padding:11px 12px;background:#14141E;color:#fff;border:1px solid var(--border);border-radius:12px;margin:4px 0 8px;font-size:14px;outline:none;font-family:inherit}
 input:focus,select:focus{border-color:#22C55E}
 input[type="url"]{-webkit-user-select:text;user-select:text}
-.inputMap{cursor:pointer;background:#14141E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2322C55E' stroke-width='2'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:42px}
-.inputMap:active{border-color:#22C55E}
-.btn{width:100%;padding:15px;border:0;border-radius:16px;background:linear-gradient(135deg,#22C55E,#16A34A);color:#fff;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 20px rgba(34,197,94,.3);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.locRow{display:flex;gap:6px;align-items:center;margin:4px 0 8px}
+.locRow input{margin:0;flex:1;padding:11px 12px}
+.locBtn{padding:11px 10px;border:0;border-radius:12px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-family:inherit;flex-shrink:0}
+.locBtn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.3}
+.inputMap{cursor:pointer}
+.btn{width:100%;padding:13px;border:0;border-radius:14px;background:linear-gradient(135deg,#22C55E,#16A34A);color:#fff;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 20px rgba(34,197,94,.3);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit}
 .btn:active{transform:scale(.97)}.btn:disabled{background:#2A2A35;box-shadow:none;color:#777;cursor:not-allowed}
-.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .btnDark{background:#1F1F28;border:1px solid var(--border);box-shadow:none}.btnRed{background:linear-gradient(135deg,#EF4444,#DC2626);box-shadow:0 8px 20px rgba(239,68,68,.3)}.btnBlue{background:linear-gradient(135deg,#3B82F6,#06B6D4);box-shadow:0 8px 20px rgba(59,130,246,.3)}
-.pay{display:flex;gap:8px}.pay button{flex:1;padding:13px;border:1px solid var(--border);border-radius:14px;background:#14141E;color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit}
-.pay button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pay{display:flex;gap:8px;margin-top:4px}.pay button{flex:1;padding:10px;border:1px solid var(--border);border-radius:12px;background:#14141E;color:#fff;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit}
+.pay button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pay button.active{border-color:#22C55E;background:rgba(34,197,94,.15);color:#4ADE80}
-.kurirCard{display:flex;gap:12px;align-items:center;border:1px solid var(--border);border-radius:18px;padding:12px;margin-bottom:10px;cursor:pointer;background:#14141E;transition:.15s}
-.kurirCard.selected{border-color:#22C55E;background:rgba(34,197,94,.12);box-shadow:0 0 0 1px #22C55E}
-.avatar{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#22C55E,#06B6D4);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex-shrink:0}
+.kurirMiniBar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#14141E;border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.kurirMiniBar.ok{border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.08)}
+.kurirMiniBar.warn{border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.08)}
+.avatarSm{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#22C55E,#06B6D4);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex-shrink:0}
 .small{font-size:12px;color:var(--muted)}
-.totalBox{background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#000;border-radius:16px;padding:14px;text-align:center}
-.cover{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}.cover div{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px;font-size:12px;text-align:center}
-.empty{background:rgba(245,158,11,.1);border:1px dashed #F59E0B;border-radius:16px;padding:16px;text-align:center}
-.badge{font-size:10px;padding:4px 10px;border-radius:999px;color:#fff;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+.cover{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}.cover div{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:8px;font-size:11px;text-align:center}
+.empty{background:rgba(245,158,11,.1);border:1px dashed #F59E0B;border-radius:14px;padding:12px;text-align:center;font-size:12px}
+.badge{font-size:10px;padding:3px 9px;border-radius:999px;color:#fff;font-weight:800;display:inline-flex;align-items:center;gap:4px}
 .badge svg{width:10px;height:10px;fill:currentColor}
 .baru{background:#F59E0B}.otw{background:#3B82F6}.selesai{background:#22C55E}.batal{background:#EF4444}
 .menunggu{background:#F59E0B;color:#000}.aktif{background:#22C55E}.ditolak{background:#EF4444}
-.flex{display:flex;gap:8px}.flex button{flex:1;padding:11px;border:0;border-radius:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit}
+.flex{display:flex;gap:8px}.flex button{flex:1;padding:10px;border:0;border-radius:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit}
 .flex button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#map{height:260px;border-radius:18px;z-index:1;margin-bottom:10px;border:1px solid var(--border)}
-#mapKurir{height:260px;border-radius:18px;z-index:1;margin-bottom:10px}
-.routeBadge{display:none;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.35);border-radius:12px;padding:8px 12px;font-size:12px;margin-bottom:10px;align-items:center;justify-content:space-between;gap:8px}
+#map{height:190px;border-radius:14px;z-index:1;margin-bottom:8px;border:1px solid var(--border)}
+#mapKurir{height:240px;border-radius:16px;z-index:1;margin-bottom:10px}
+.routeBadge{display:none;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.35);border-radius:10px;padding:6px 10px;font-size:11px;margin-bottom:8px;align-items:center;justify-content:space-between;gap:8px}
 .routeBadge.show{display:flex}
-.customPin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2.5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.45);font-weight:800;font-size:12px;color:#fff}
+.customPin{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.45);font-weight:800;font-size:11px;color:#fff}
 .customPin span{transform:rotate(45deg)}
 .pinJemput{background:#F59E0B;color:#000}
 .pinAntar{background:#3B82F6;color:#fff}
 .stat{display:flex;gap:8px;text-align:center}.stat div{flex:1;background:#14141E;border:1px solid var(--border);border-radius:14px;padding:10px}
-.bottomNav{position:fixed;left:0;right:0;bottom:0;background:rgba(7,7,13,.96);backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:6px;z-index:100;max-width:580px;margin:auto}
-.navBtn{flex:1;border:0;background:transparent;color:#71717A;padding:10px 4px;border-radius:14px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-family:inherit}
-.navBtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.orderStickyBar{display:none;position:fixed;left:0;right:0;bottom:64px;z-index:99;max-width:580px;margin:auto;padding:8px 12px;background:rgba(10,10,18,.96);backdrop-filter:blur(20px);border-top:1px solid rgba(34,197,94,.35)}
+.orderStickyBar.show{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bottomNav{position:fixed;left:0;right:0;bottom:0;background:rgba(7,7,13,.96);backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:8px 14px calc(8px + env(safe-area-inset-bottom));display:flex;gap:6px;z-index:100;max-width:580px;margin:auto}
+.navBtn{flex:1;border:0;background:transparent;color:#71717A;padding:8px 4px;border-radius:12px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-family:inherit}
+.navBtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .navBtn.active{background:#fff;color:#000}.navBtn.active svg{stroke:#000}
-.tab{display:none}.tab.active{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.quick button{padding:16px;border:1px solid var(--border);border-radius:18px;background:#14141E;color:#fff;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:inherit}
-.quick button svg{width:28px;height:28px;stroke:#22C55E;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.quick button b{font-size:13px}
-.quick button small{font-size:11px;color:var(--muted);font-weight:400}
+.tab{display:none}.tab.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.quick button{padding:14px;border:1px solid var(--border);border-radius:16px;background:#14141E;color:#fff;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:inherit}
+.quick button svg{width:24px;height:24px;stroke:#22C55E;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.quick button b{font-size:12px}
+.quick button small{font-size:10px;color:var(--muted);font-weight:400}
 .inputGroup{display:flex;gap:8px;align-items:stretch}
 .inputGroup input{flex:1;margin:6px 0 10px}
-.pasteBtn{padding:0 16px;margin:6px 0 10px;border:0;border-radius:14px;background:#fff;color:#000;font-weight:800;font-size:13px;white-space:nowrap;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
-.pasteBtn svg{width:16px;height:16px;stroke:#000;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pasteBtn{padding:0 14px;margin:6px 0 10px;border:0;border-radius:14px;background:#fff;color:#000;font-weight:800;font-size:12px;white-space:nowrap;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+.pasteBtn svg{width:15px;height:15px;stroke:#000;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .clearBtn{padding:0 12px;margin:6px 0 10px;border:1px solid var(--border);border-radius:14px;background:#1F1F28;color:#fff;font-weight:800;cursor:pointer;flex-shrink:0;font-family:inherit;display:inline-flex;align-items:center}
-.clearBtn svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.debugBox{background:#000;border:1px solid #333;border-radius:12px;padding:10px;font-size:11px;color:#A1A1AA;margin-top:10px;line-height:1.6}
+.clearBtn svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .switch{width:50px;height:28px;background:#333;border-radius:999px;position:relative;cursor:pointer;flex-shrink:0;transition:.2s}
 .switch.on{background:#22C55E}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:.2s}
@@ -103,7 +108,7 @@ input[type="url"]{-webkit-user-select:text;user-select:text}
 .searchMapBox input{margin:0}
 .searchMapBox button{padding:12px 16px;border:0;border-radius:14px;background:#22C55E;color:#fff;font-weight:800;white-space:nowrap;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .searchMapBox button svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:14px;font-size:13px;font-weight:700;z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:88%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.15)}
+.toast{position:fixed;left:50%;bottom:135px;transform:translateX(-50%);background:#111;color:#fff;padding:11px 16px;border-radius:14px;font-size:13px;font-weight:700;z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:88%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.15)}
 .toast svg{width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.err{background:#7F1D1D;border-color:#EF4444}
@@ -115,6 +120,8 @@ input[type="url"]{-webkit-user-select:text;user-select:text}
 .modalBox .ico{width:56px;height:56px;border-radius:16px;background:rgba(34,197,94,.15);display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px}
 .modalBox .ico svg{width:28px;height:28px;stroke:#22C55E;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .modalBox input{margin-bottom:8px}
+details summary{cursor:pointer;font-size:12px;color:var(--muted);font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
 </style>
 </head>
 <body>
@@ -167,9 +174,9 @@ input[type="url"]{-webkit-user-select:text;user-select:text}
 <div id="tab-home" class="tab active">
   <div class="card hero">
     <div class="chip"><svg><use href="#i-map-pin"/></svg> SE-LOMBOK • COD / QRIS • 53 KEC.</div>
-    <h2 style="margin:12px 0 6px;font-size:26px;line-height:1.1">Kirim Apa Aja,<br>Se-Pulau Lombok!</h2>
-    <p style="margin:0;opacity:.92;font-size:13px;line-height:1.5">Klik JEMPUT / ANTAR, peta langsung kebuka, tap lokasi, alamat ke-isi otomatis!</p>
-    <div class="flex" style="margin-top:16px">
+    <h2 style="margin:10px 0 4px;font-size:24px;line-height:1.1">Kirim Apa Aja,<br>Se-Pulau Lombok!</h2>
+    <p style="margin:0;opacity:.92;font-size:12px;line-height:1.45">Isi form singkat, pilih titik di peta, langsung kirim order via WA.</p>
+    <div class="flex" style="margin-top:14px">
       <button type="button" class="btn" style="background:#fff;color:#000;box-shadow:none" onclick="showTab('pelanggan')">
         <svg style="stroke:#000"><use href="#i-bike"/></svg> ORDER SEKARANG
       </button>
@@ -195,95 +202,148 @@ input[type="url"]{-webkit-user-select:text;user-select:text}
       <button type="button" onclick="showTab('admin')"><svg><use href="#i-settings"/></svg><b>ADMIN</b><small>ACC + Password</small></button>
     </div>
   </div>
-  <div class="card"><b>Order Kamu Terakhir:</b><div id="myOrdersHome" style="margin-top:10px"></div></div>
+  <div class="card"><b>Order Kamu Terakhir:</b><div id="myOrdersHome" style="margin-top:8px"></div></div>
 </div>
 
-<!-- ORDER -->
+<!-- ORDER (SIMPLE & RINGKAS) -->
 <div id="tab-pelanggan" class="tab">
+  <!-- Kurir Ringkas + Filter + Total Atas -->
   <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center"><b>Pilih Kurir Terverifikasi</b><span class="badge selesai" id="kurirOnlineCount">0 Online</span></div>
-    <small id="infoKurirKosong" style="color:var(--muted)">Hanya kurir yang udah di-ACC Admin yang muncul di sini.</small>
-    <div id="listKurirPelanggan" style="margin-top:12px"></div>
-    <div class="debugBox" id="debugOrder">Debug order: -</div>
-    <label style="margin-top:10px">Filter Per Kabupaten</label>
-    <select id="filterKab" onchange="onFilterKabChange()">
-      <option value="Semua">Semua Lombok</option>
-      <option>Kota Mataram</option>
-      <option>Lombok Barat</option>
-      <option>Lombok Tengah</option>
-      <option>Lombok Timur</option>
-      <option>Lombok Utara</option>
-    </select>
-  </div>
-  <div class="card">
-    <div style="background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);border-radius:14px;padding:10px;font-size:13px;margin-bottom:10px" id="lokasiStatus">Mendeteksi lokasi... Pencet kolom JEMPUT / ANTAR buat buka peta.</div>
-    <label>PETA RUTE - Klik Peta atau Tombol JEMPUT / ANTAR</label>
-    <div class="flex" style="margin-bottom:8px">
-      <button type="button" style="background:#F59E0B;color:#000" onclick="bukaMapPicker('jemput')"><svg><use href="#i-map-pin"/></svg> JEMPUT</button>
-      <button type="button" style="background:#3B82F6;color:#fff" onclick="bukaMapPicker('antar')"><svg><use href="#i-target"/></svg> ANTAR</button>
-      <button type="button" style="background:#fff;color:#000" onclick="cariLokasiSaya()"><svg style="stroke:#000"><use href="#i-gps"/></svg> GPS</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b>Order Cepat</b>
+      <span class="badge selesai" id="kurirOnlineCount">0 Online</span>
     </div>
+
+    <div id="kurirMiniBar" class="kurirMiniBar warn">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0">
+        <div class="avatarSm" id="kurirMiniAvatar">?</div>
+        <div style="min-width:0">
+          <div id="kurirMiniNama" style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Belum ada kurir aktif</div>
+          <div id="kurirMiniSub" class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Daftar kurir atau ACC di Admin</div>
+        </div>
+      </div>
+      <select id="filterKab" onchange="onFilterKabChange()" style="width:auto;margin:0;padding:8px 10px;font-size:12px;border-radius:10px;flex-shrink:0">
+        <option value="Semua">Semua Kab.</option>
+        <option>Kota Mataram</option>
+        <option>Lombok Barat</option>
+        <option>Lombok Tengah</option>
+        <option>Lombok Timur</option>
+        <option>Lombok Utara</option>
+      </select>
+    </div>
+
+    <div id="kurirSelectWrap" style="display:none;margin-bottom:8px">
+      <select id="pilihKurirDropdown" onchange="pilihKurirDariDropdown(this.value)" style="margin:0;padding:9px 10px;font-size:12px;border-radius:10px"></select>
+    </div>
+
+    <div id="listKurirPelanggan"></div>
+
+    <!-- Form Compact -->
+    <div class="row2">
+      <div>
+        <label>NAMA</label>
+        <input id="nama" placeholder="Edho">
+      </div>
+      <div>
+        <label>NO. WA</label>
+        <input id="wa" placeholder="0812xxxx" inputmode="tel" autocomplete="tel">
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label>JENIS</label>
+        <select id="jenis"><option>Makanan</option><option>Minuman</option><option>Barang</option><option>Dokumen</option></select>
+      </div>
+      <div>
+        <label>BARANG</label>
+        <input id="barang" placeholder="Nasi Goreng">
+      </div>
+    </div>
+
+    <label>TITIK JEMPUT</label>
+    <div class="locRow">
+      <input id="jemput" class="inputMap" placeholder="Pilih di peta / GPS..." readonly onclick="bukaMapPicker('jemput')">
+      <button type="button" class="locBtn" style="background:#F59E0B;color:#000" onclick="bukaMapPicker('jemput')"><svg><use href="#i-map-pin"/></svg>Peta</button>
+      <button type="button" class="locBtn" style="background:#1F1F28;color:#fff;border:1px solid var(--border)" onclick="pakaiLokasiSayaUntuk('jemput')"><svg><use href="#i-gps"/></svg>GPS</button>
+    </div>
+
+    <label>TITIK ANTAR</label>
+    <div class="locRow">
+      <input id="antar" class="inputMap" placeholder="Pilih di peta / GPS..." readonly onclick="bukaMapPicker('antar')">
+      <button type="button" class="locBtn" style="background:#3B82F6;color:#fff" onclick="bukaMapPicker('antar')"><svg><use href="#i-target"/></svg>Peta</button>
+      <button type="button" class="locBtn" style="background:#1F1F28;color:#fff;border:1px solid var(--border)" onclick="pakaiLokasiSayaUntuk('antar')"><svg><use href="#i-gps"/></svg>GPS</button>
+    </div>
+
     <div id="routeInfo" class="routeBadge">
       <span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#4ADE80">
-        <svg style="width:14px;height:14px;stroke:#4ADE80;fill:none;stroke-width:2.2"><use href="#i-nav"/></svg>
+        <svg style="width:13px;height:13px;stroke:#4ADE80;fill:none;stroke-width:2.2"><use href="#i-nav"/></svg>
         <span id="routeText">Jarak rute: -</span>
       </span>
-      <button type="button" onclick="resetRute()" style="background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.4);color:#FCA5A5;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">Reset Pin</button>
+      <button type="button" onclick="resetRute()" style="background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.4);color:#FCA5A5;border-radius:8px;padding:3px 8px;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit">Reset</button>
     </div>
     <div id="map"></div>
-    <label>NAMA KAMU</label><input id="nama" placeholder="Edho">
-    <label>NO. WA KAMU</label><input id="wa" placeholder="0812xxxx" inputmode="tel" autocomplete="tel">
-    <label>MAU KIRIM APA?</label>
-    <select id="jenis"><option>Makanan</option><option>Minuman</option><option>Barang</option><option>Dokumen</option></select>
-    <label>NAMA BARANG</label><input id="barang" placeholder="Nasi Goreng 2 bungkus">
 
-    <label>JEMPUT - Klik Kolom Ini, Peta Langsung Kebuka!</label>
-    <input id="jemput" class="inputMap" placeholder="Klik di sini → Pilih di Peta (contoh: Mataram Mall)" readonly onclick="bukaMapPicker('jemput')">
-    <div style="display:flex;gap:8px;margin:-2px 0 10px">
-      <button type="button" onclick="pakaiLokasiSayaUntuk('jemput')" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:12px;background:#14141E;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;cursor:pointer">
-        <svg style="width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.2"><use href="#i-gps"/></svg> Pakai GPS
-      </button>
-      <button type="button" onclick="bukaMapPicker('jemput')" style="flex:1;padding:10px;border:0;border-radius:12px;background:#F59E0B;color:#000;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;cursor:pointer">
-        <svg style="width:14px;height:14px;stroke:#000;fill:none;stroke-width:2.2"><use href="#i-map-pin"/></svg> Buka Peta
-      </button>
+    <div class="row2">
+      <div>
+        <label>KABUPATEN</label>
+        <select id="kabTujuan" onchange="updateKecamatan()">
+          <option>Kota Mataram</option><option>Lombok Barat</option><option>Lombok Tengah</option><option>Lombok Timur</option><option>Lombok Utara</option>
+        </select>
+      </div>
+      <div>
+        <label>KECAMATAN</label>
+        <select id="kecamatan" onchange="hitung()"></select>
+      </div>
     </div>
 
-    <label>ANTAR - Klik Kolom Ini, Peta Langsung Kebuka!</label>
-    <input id="antar" class="inputMap" placeholder="Klik di sini → Pilih di Peta (contoh: Aston Mataram)" readonly onclick="bukaMapPicker('antar')">
-    <div style="display:flex;gap:8px;margin:-2px 0 10px">
-      <button type="button" onclick="pakaiLokasiSayaUntuk('antar')" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:12px;background:#14141E;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;cursor:pointer">
-        <svg style="width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.2"><use href="#i-gps"/></svg> Pakai GPS
-      </button>
-      <button type="button" onclick="bukaMapPicker('antar')" style="flex:1;padding:10px;border:0;border-radius:12px;background:#3B82F6;color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;cursor:pointer">
-        <svg style="width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.2"><use href="#i-target"/></svg> Buka Peta
-      </button>
+    <div class="row2">
+      <div>
+        <label>HARGA BARANG (Rp)</label>
+        <input id="harga" type="number" value="0" min="0" oninput="hitung()" inputmode="numeric">
+      </div>
+      <div>
+        <label>CATATAN</label>
+        <input id="catatan" placeholder="Pedas / hati-hati">
+      </div>
     </div>
 
-    <label>KABUPATEN TUJUAN</label>
-    <select id="kabTujuan" onchange="updateKecamatan()">
-      <option>Kota Mataram</option><option>Lombok Barat</option><option>Lombok Tengah</option><option>Lombok Timur</option><option>Lombok Utara</option>
-    </select>
-    <label>KECAMATAN TUJUAN - ONGKIR DARI MATARAM</label>
-    <select id="kecamatan" onchange="hitung()"></select>
-    <label>HARGA BARANG (0 kalau sudah bayar)</label><input id="harga" type="number" value="0" min="0" oninput="hitung()" inputmode="numeric">
-    <label>CATATAN</label><input id="catatan" placeholder="Pedas, jangan dibanting, dll">
-    <label>BAYAR PAKAI?</label>
+    <label>PEMBAYARAN</label>
     <div class="pay">
       <button type="button" id="bCOD" class="active" onclick="setBayar('COD')"><svg><use href="#i-cash"/></svg> COD</button>
       <button type="button" id="bQRIS" onclick="setBayar('QRIS')"><svg><use href="#i-qr"/></svg> QRIS</button>
     </div>
-    <div id="qrisBox" style="display:none;text-align:center;background:#14141E;border:1px dashed #22C55E;border-radius:16px;padding:12px;margin-top:10px">
-      <b>Scan QRIS Kurir</b><br><small id="qrisNama">-</small><br>
-      <img id="qrisImg" alt="Kode QRIS Kurir" src="" style="width:150px;border-radius:12px;margin-top:8px;background:#fff;padding:6px">
-      <br><div id="qrisLinkBox" style="margin-top:8px"></div>
-      <small style="color:var(--muted)">Bayar dulu, kirim bukti ke WA kurir</small>
+
+    <div id="qrisBox" style="display:none;text-align:center;background:#14141E;border:1px dashed #22C55E;border-radius:14px;padding:10px;margin-top:8px">
+      <b style="font-size:13px">Scan / Bayar QRIS Kurir</b><br><small id="qrisNama">-</small><br>
+      <img id="qrisImg" alt="Kode QRIS Kurir" src="" style="width:130px;border-radius:10px;margin-top:6px;background:#fff;padding:5px">
+      <div id="qrisLinkBox" style="margin-top:6px"></div>
     </div>
+
+    <div style="margin-top:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#000;display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div style="font-size:12px">
+        <div>Ongkir: <b id="tOngkir">Rp 10.000</b></div>
+        <div id="tWilayah" style="font-size:10px;opacity:.8">Tujuan: -</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:10px;font-weight:700;opacity:.75">TOTAL BAYAR</div>
+        <b id="tTotal" style="font-size:17px">Rp 10.000</b>
+      </div>
+    </div>
+
+    <button type="button" class="btn" id="btnOrder" style="margin-top:10px" onclick="order()">
+      <svg><use href="#i-whatsapp"/></svg> ORDER VIA WA
+    </button>
+    <div id="lokasiStatus" class="small" style="margin-top:6px;text-align:center">Siap mendeteksi lokasi...</div>
   </div>
+
+  <!-- Riwayat Order di Paling Bawah (Collapsible agar tidak mengganggu) -->
   <div class="card">
-    <div class="totalBox">Ongkir: <b id="tOngkir">Rp 10.000</b> • Total: <b id="tTotal">Rp 10.000</b><br><small id="tKurirPilih">Kurir: Belum ada kurir</small><br><small id="tWilayah">Wilayah: -</small></div><br>
-    <button type="button" class="btn" id="btnOrder" onclick="order()"><svg><use href="#i-whatsapp"/></svg> ORDER KE KURIR INI VIA WA</button>
+    <details>
+      <summary>Riwayat Order Kamu (<span id="jmlOrderSaya">0</span>) — klik untuk buka</summary>
+      <div id="myOrders" style="margin-top:10px"></div>
+    </details>
   </div>
-  <div class="card"><b>Semua Order Kamu:</b><div id="myOrders"></div></div>
 </div>
 
 <!-- KURIR -->
@@ -477,6 +537,17 @@ input[type="url"]{-webkit-user-select:text;user-select:text}
   </div>
 </div>
 
+<!-- STICKY CHECKOUT BAR (KHUSUS TAB ORDER) -->
+<div id="orderStickyBar" class="orderStickyBar">
+  <div style="min-width:0">
+    <div style="font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="stickyKurirTxt">Kurir: -</div>
+    <div style="font-size:14px;font-weight:800;color:#4ADE80" id="stickyTotalTxt">Rp 10.000</div>
+  </div>
+  <button type="button" id="btnOrderSticky" class="btn" style="width:auto;padding:10px 16px;font-size:13px;border-radius:12px;flex-shrink:0" onclick="order()">
+    <svg style="width:15px;height:15px"><use href="#i-whatsapp"/></svg> ORDER WA
+  </button>
+</div>
+
 <div class="bottomNav">
   <button type="button" class="navBtn active" data-tab="home" onclick="showTab('home')"><svg><use href="#i-home"/></svg>Home</button>
   <button type="button" class="navBtn" data-tab="pelanggan" onclick="showTab('pelanggan')"><svg><use href="#i-bike"/></svg>Order</button>
@@ -596,6 +667,9 @@ function showTab(p){
   if(target) target.classList.add('active');
   document.querySelectorAll('.navBtn').forEach(b => b.classList.toggle('active', b.dataset.tab === p));
 
+  const sticky = document.getElementById('orderStickyBar');
+  if(sticky) sticky.classList.toggle('show', p === 'pelanggan');
+
   render();
 
   setTimeout(()=>{
@@ -622,9 +696,9 @@ function buatIconPin(tipe){
   return L.divIcon({
     className: '',
     html: `<div class="customPin ${isJemput ? 'pinJemput' : 'pinAntar'}"><span>${isJemput ? 'J' : 'A'}</span></div>`,
-    iconSize: [30, 30],
-    iconAnchor: [15, 30],
-    popupAnchor: [0, -28]
+    iconSize: [28, 28],
+    iconAnchor: [14, 28],
+    popupAnchor: [0, -26]
   });
 }
 
@@ -680,7 +754,7 @@ function gambarPolyline(coords, isFallback){
 
   const bounds = routeLine.getBounds();
   if(bounds.isValid()){
-    map.fitBounds(bounds, {padding: [42, 42], maxZoom: 16});
+    map.fitBounds(bounds, {padding: [34, 34], maxZoom: 16});
   }
 }
 
@@ -704,7 +778,7 @@ async function updateRuteDiPeta(fetchBaru = true){
 
   if(!fetchBaru && routeLine){
     const bounds = routeLine.getBounds();
-    if(bounds.isValid()) map.fitBounds(bounds, {padding: [42, 42], maxZoom: 16});
+    if(bounds.isValid()) map.fitBounds(bounds, {padding: [34, 34], maxZoom: 16});
     return;
   }
 
@@ -731,15 +805,15 @@ async function updateRuteDiPeta(fetchBaru = true){
       const jarakKm = (route.distance / 1000).toFixed(1);
       const menit = Math.max(1, Math.round(route.duration / 60));
       gambarPolyline(coords, false);
-      txt.innerText = `Rute jalan: ${jarakKm} km (~${menit} mnt)`;
+      txt.innerText = `Rute: ${jarakKm} km (~${menit} mnt)`;
     } else {
       gambarPolyline(lurusCoords, true);
-      txt.innerText = `Jarak langsung: ~${lurusKm.toFixed(1)} km`;
+      txt.innerText = `Jarak: ~${lurusKm.toFixed(1)} km`;
     }
   } catch(e) {
     if(e.name === 'AbortError') return;
     gambarPolyline(lurusCoords, true);
-    txt.innerText = `Jarak langsung: ~${lurusKm.toFixed(1)} km`;
+    txt.innerText = `Jarak: ~${lurusKm.toFixed(1)} km`;
   } finally {
     routeAbort = null;
   }
@@ -868,12 +942,6 @@ function konfirmasiPicker(){
   document.getElementById('lokasiStatus').innerText = 'OK - ' + (pickerMode === 'jemput' ? 'Jemput: ' : 'Antar: ') + alamat;
   tutupMapPicker();
   toast('Lokasi tersimpan!', 'ok');
-
-  if(pickerMode === 'jemput' && !antarLatLng){
-    setTimeout(()=>{
-      if(confirm('Jemput sudah terisi.\n\nMau pilih lokasi ANTAR juga sekarang?')) bukaMapPicker('antar');
-    }, 300);
-  }
 }
 
 function pakaiLokasiSayaDiPicker(){
@@ -1323,12 +1391,19 @@ function onFilterKabChange(){
   render();
 }
 
+function pilihKurirDariDropdown(wa){
+  const aktif = kurirs.filter(k => k.status === 'aktif');
+  kurirDipilih = aktif.find(k => k.wa === wa) || null;
+  if(bayar === 'QRIS') setBayar('QRIS');
+  render();
+}
+
 function cariLokasiSaya(){
-  document.getElementById('lokasiStatus').innerText = 'Mendeteksi...';
+  document.getElementById('lokasiStatus').innerText = 'Mendeteksi lokasi...';
   if(!navigator.geolocation) return;
   navigator.geolocation.getCurrentPosition(function(pos){
     lokasiSaya = {lat: pos.coords.latitude, lng: pos.coords.longitude};
-    document.getElementById('lokasiStatus').innerText = 'Lokasi: ' + lokasiSaya.lat.toFixed(5) + ', ' + lokasiSaya.lng.toFixed(5);
+    document.getElementById('lokasiStatus').innerText = 'GPS aktif: ' + lokasiSaya.lat.toFixed(5) + ', ' + lokasiSaya.lng.toFixed(5);
     const kurirLocEl = document.getElementById('kurirLokasiTxt');
     if(kurirLocEl) kurirLocEl.innerText = 'Posisi: ' + lokasiSaya.lat.toFixed(5) + ', ' + lokasiSaya.lng.toFixed(5);
 
@@ -1338,16 +1413,16 @@ function cariLokasiSaya(){
         map.setView([lokasiSaya.lat, lokasiSaya.lng], 15);
       }
       if(markerSaya) map.removeLayer(markerSaya);
-      markerSaya = L.circleMarker([lokasiSaya.lat, lokasiSaya.lng], {color:'#3b82f6', fillColor:'#3b82f6', fillOpacity:.9, radius:10}).addTo(map).bindPopup('Kamu di sini');
+      markerSaya = L.circleMarker([lokasiSaya.lat, lokasiSaya.lng], {color:'#3b82f6', fillColor:'#3b82f6', fillOpacity:.9, radius:9}).addTo(map).bindPopup('Kamu di sini');
     }
     if(mapKurir && document.getElementById('tab-kurir').classList.contains('active')){
       mapKurir.invalidateSize();
       mapKurir.setView([lokasiSaya.lat, lokasiSaya.lng], 14);
       if(markerSayaKurir) mapKurir.removeLayer(markerSayaKurir);
-      markerSayaKurir = L.circleMarker([lokasiSaya.lat, lokasiSaya.lng], {color:'#3b82f6', fillColor:'#3b82f6', fillOpacity:.9, radius:12}).addTo(mapKurir).bindPopup('Kamu di sini');
+      markerSayaKurir = L.circleMarker([lokasiSaya.lat, lokasiSaya.lng], {color:'#3b82f6', fillColor:'#3b82f6', fillOpacity:.9, radius:11}).addTo(mapKurir).bindPopup('Kamu di sini');
     }
   }, ()=>{
-    document.getElementById('lokasiStatus').innerText = 'Gagal, izinkan GPS.';
+    document.getElementById('lokasiStatus').innerText = 'GPS belum aktif. Pilih lokasi di peta.';
   }, {enableHighAccuracy:true, timeout:10000});
 }
 
@@ -1386,10 +1461,10 @@ function setBayar(b){
     document.getElementById('qrisNama').innerText = 'QRIS a.n ' + kurirDipilih.nama + ' - ' + kurirDipilih.wa;
     const validQris = normalizeUrl(kurirDipilih.qris || '');
     const qrData = validQris || ('QRIS-' + kurirDipilih.nama + '-' + kurirDipilih.wa);
-    document.getElementById('qrisImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=' + encodeURIComponent(qrData);
+    document.getElementById('qrisImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent(qrData);
     const linkBox = document.getElementById('qrisLinkBox');
     if(validQris){
-      linkBox.innerHTML = `<a href="${escHtml(validQris)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#22C55E;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none">BAYAR VIA DANA / QRIS</a><br><small style="color:var(--muted);word-break:break-all">${escHtml(validQris)}</small>`;
+      linkBox.innerHTML = `<a href="${escHtml(validQris)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#22C55E;color:#fff;padding:8px 14px;border-radius:999px;font-weight:800;font-size:12px;text-decoration:none">BAYAR VIA DANA / QRIS</a>`;
     } else {
       linkBox.innerHTML = `<small style="color:var(--muted)">Kurir belum pasang link DANA valid.</small>`;
     }
@@ -1401,18 +1476,13 @@ function setBayar(b){
 function hitung(){
   const ongkir = parseInt(document.getElementById('kecamatan').value || 10000, 10);
   const harga = Math.max(0, parseInt(document.getElementById('harga').value, 10) || 0);
+  const total = ongkir + harga;
   document.getElementById('tOngkir').innerText = 'Rp ' + ongkir.toLocaleString('id-ID');
-  document.getElementById('tTotal').innerText = 'Rp ' + (ongkir + harga).toLocaleString('id-ID');
+  document.getElementById('tTotal').innerText = 'Rp ' + total.toLocaleString('id-ID');
+  document.getElementById('stickyTotalTxt').innerText = 'Rp ' + total.toLocaleString('id-ID');
   const kecEl = document.getElementById('kecamatan');
-  document.getElementById('tWilayah').innerText = 'Dari Mataram ke: ' + document.getElementById('kabTujuan').value + ' - ' + (kecEl.options[kecEl.selectedIndex] ? kecEl.options[kecEl.selectedIndex].text : '-');
-  return {ongkir, total: ongkir + harga};
-}
-
-function pilihKurir(i){
-  const aktif = kurirs.filter(k => k.status === 'aktif');
-  kurirDipilih = aktif[i] || null;
-  if(bayar === 'QRIS') setBayar('QRIS');
-  render();
+  document.getElementById('tWilayah').innerText = 'Tujuan: ' + document.getElementById('kabTujuan').value + ' - ' + (kecEl.options[kecEl.selectedIndex] ? kecEl.options[kecEl.selectedIndex].text : '-');
+  return {ongkir, total};
 }
 
 function order(){
@@ -1433,7 +1503,7 @@ function order(){
   const antar = document.getElementById('antar').value.trim();
 
   if(!nama || !waRaw || !barang || !jemput || !antar){
-    return toast('Isi dulu: Nama, No. WA, Barang, Jemput, Antar!', 'err');
+    return toast('Lengkapi Nama, No. WA, Barang, Jemput & Antar!', 'err');
   }
   if(!validasiWA(waRaw)){
     return toast('Nomor WA kamu tidak valid!', 'err');
@@ -1451,7 +1521,7 @@ function order(){
   const mapsJemput = jemputLatLng ? `https://www.google.com/maps?q=${jemputLatLng.lat},${jemputLatLng.lng}` : `https://www.google.com/maps?q=${encodeURIComponent(jemput)}`;
   const mapsAntar = antarLatLng ? `https://www.google.com/maps?q=${antarLatLng.lat},${antarLatLng.lng}` : `https://www.google.com/maps?q=${encodeURIComponent(antar)}`;
 
-  if(!confirm(`Order ke ${kurirDipilih.nama}?\n\nTotal: Rp ${h.total.toLocaleString('id-ID')}\nBayar: ${bayar}\n\nLanjut?`)) return;
+  if(!confirm(`Order ke ${kurirDipilih.nama}?\nTotal: Rp ${h.total.toLocaleString('id-ID')} (${bayar})\nLanjut ke WhatsApp?`)) return;
 
   const o = {
     id: Date.now(), kode, nama, waPelanggan, barang, jenis, jemput, antar, kab, kec: kecTxt,
@@ -1565,12 +1635,11 @@ function render(){
   document.getElementById('jumlahKurir').innerText = kurirs.length;
   document.getElementById('kurirOnlineCount').innerText = aktif.filter(k => k.online).length + ' Online • ' + aktif.length + ' Aktif';
   document.getElementById('jmlMenunggu').innerText = menunggu.length;
+  document.getElementById('jmlOrderSaya').innerText = orders.length;
 
   const sw = document.getElementById('switchAutoAcc');
   if(sw) sw.classList.toggle('on', getAutoAcc());
   document.getElementById('autoAccInfo').innerText = getAutoAcc() ? 'ON - Kurir baru langsung AKTIF.' : 'OFF - Kurir baru harus di-ACC manual.';
-
-  document.getElementById('debugOrder').innerHTML = `Total: <b>${kurirs.length}</b> • Aktif: <b style="color:#4ADE80">${aktif.length}</b> • Menunggu: <b style="color:#F59E0B">${menunggu.length}</b><br>Kurir dipilih: <b>${kurirDipilih ? escHtml(kurirDipilih.nama) + ' (OK)' : 'BELUM ADA'}</b>`;
 
   // ADMIN
   if(adminLogin){
@@ -1609,37 +1678,58 @@ function render(){
     document.getElementById('adminContent').style.display = 'none';
   }
 
-  // LIST KURIR UNTUK PELANGGAN
+  // KURIR RINGKAS UNTUK PELANGGAN
   const filter = document.getElementById('filterKab').value;
   const filteredAktif = filter === 'Semua' ? aktif : aktif.filter(k => k.kab === filter);
+  const miniBar = document.getElementById('kurirMiniBar');
+  const miniAvatar = document.getElementById('kurirMiniAvatar');
+  const miniNama = document.getElementById('kurirMiniNama');
+  const miniSub = document.getElementById('kurirMiniSub');
+  const selectWrap = document.getElementById('kurirSelectWrap');
+  const dropdown = document.getElementById('pilihKurirDropdown');
+  const btnOrder = document.getElementById('btnOrder');
+  const btnSticky = document.getElementById('btnOrderSticky');
+  const stickyKurirTxt = document.getElementById('stickyKurirTxt');
 
   if(aktif.length === 0){
+    miniBar.className = 'kurirMiniBar warn';
+    miniAvatar.innerText = '!';
+    miniNama.innerText = menunggu.length > 0 ? `${menunggu.length} kurir menunggu ACC` : 'Belum ada kurir AKTIF';
+    miniSub.innerText = menunggu.length > 0 ? 'Buka tab Admin untuk ACC' : 'Daftar di tab Kurir dulu';
+    selectWrap.style.display = 'none';
     document.getElementById('listKurirPelanggan').innerHTML = menunggu.length > 0
-      ? `<div class="empty">${menunggu.length} kurir menunggu ACC.<br><small>Buka ADMIN dan ACC SEMUA.</small><br><br><button type="button" style="padding:10px 18px;border:0;border-radius:999px;background:#22C55E;color:#fff;font-weight:700;cursor:pointer;font-family:inherit" onclick="showTab('admin')">BUKA ADMIN</button></div>`
-      : `<div class="empty">Belum ada kurir AKTIF.<br><br><button type="button" style="padding:10px 18px;border:0;border-radius:999px;background:#22C55E;color:#fff;font-weight:700;cursor:pointer;font-family:inherit" onclick="showTab('kurir')">DAFTAR JADI KURIR</button></div>`;
-    document.getElementById('infoKurirKosong').innerText = menunggu.length > 0 ? menunggu.length + ' kurir menunggu ACC.' : 'Belum ada kurir AKTIF.';
-    document.getElementById('tKurirPilih').innerText = 'Kurir: Belum ada kurir AKTIF';
-    document.getElementById('btnOrder').disabled = true;
-    document.getElementById('btnOrder').innerHTML = '<svg><use href="#i-clock"/></svg> BELUM ADA KURIR AKTIF';
+      ? `<div class="empty">${menunggu.length} kurir menunggu ACC. <button type="button" onclick="showTab('admin')" style="border:0;background:#22C55E;color:#fff;padding:4px 10px;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit">Buka Admin</button></div>`
+      : `<div class="empty">Belum ada kurir aktif. <button type="button" onclick="showTab('kurir')" style="border:0;background:#22C55E;color:#fff;padding:4px 10px;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit">Daftar Kurir</button></div>`;
+    btnOrder.disabled = true;
+    btnSticky.disabled = true;
+    stickyKurirTxt.innerText = 'Kurir: Belum aktif';
   } else {
-    document.getElementById('listKurirPelanggan').innerHTML = filteredAktif.map((k) => {
-      const idxAktif = aktif.indexOf(k);
-      const isPilih = kurirDipilih && kurirDipilih.wa === k.wa;
-      const initial = escHtml((k.nama || '?').charAt(0).toUpperCase());
-      return `<div class="kurirCard ${isPilih ? 'selected' : ''}" onclick="pilihKurir(${idxAktif})">
-        <div class="avatar">${initial}</div>
-        <div style="flex:1"><b>${escHtml(k.nama)} ${isPilih ? '(OK)' : ''} <span class="badge aktif">TERVERIFIKASI</span></b><br><small>${escHtml(k.kab)} - ${escHtml(k.kec)} • ${escHtml(k.plat || '')}</small><br><small>WA: ${escHtml(k.wa)} • ${Number(k.order) || 0} order</small></div>
-        <span style="background:${k.online ? '#22C55E' : '#555'};color:#fff;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700">${k.online ? 'ONLINE' : 'OFFLINE'}</span>
-      </div>`;
-    }).join('') || '<p class="small">Belum ada kurir AKTIF di kabupaten ini.</p>';
-    document.getElementById('infoKurirKosong').innerText = 'Pilih kurir terverifikasi.';
-    document.getElementById('tKurirPilih').innerText = kurirDipilih
-      ? 'Kurir: ' + kurirDipilih.nama + ' (' + kurirDipilih.kab + ' - ' + kurirDipilih.kec + ')'
-      : 'Kurir: Tidak ada di wilayah filter ini';
-    document.getElementById('btnOrder').disabled = !kurirDipilih;
-    document.getElementById('btnOrder').innerHTML = kurirDipilih
-      ? '<svg><use href="#i-whatsapp"/></svg> ORDER KE KURIR INI VIA WA'
-      : '<svg><use href="#i-clock"/></svg> PILIH KURIR WILAYAH INI';
+    miniBar.className = 'kurirMiniBar ok';
+    if(filteredAktif.length > 1){
+      selectWrap.style.display = 'block';
+      dropdown.innerHTML = filteredAktif.map(k => `<option value="${escAttr(k.wa)}" ${kurirDipilih && kurirDipilih.wa === k.wa ? 'selected' : ''}>${escHtml(k.nama)} (${escHtml(k.kec)}) • ${k.online ? 'ONLINE' : 'OFFLINE'}</option>`).join('');
+    } else {
+      selectWrap.style.display = 'none';
+    }
+    document.getElementById('listKurirPelanggan').innerHTML = filteredAktif.length === 0
+      ? '<div class="empty">Tidak ada kurir aktif di kabupaten ini. Pilih "Semua Kab.".</div>'
+      : '';
+
+    if(kurirDipilih){
+      miniAvatar.innerText = escHtml((kurirDipilih.nama || '?').charAt(0).toUpperCase());
+      miniNama.innerText = `${kurirDipilih.nama} ${kurirDipilih.online ? '• ONLINE' : '• OFFLINE'}`;
+      miniSub.innerText = `${kurirDipilih.kab} - ${kurirDipilih.kec} • ${kurirDipilih.plat || '-'}`;
+      btnOrder.disabled = false;
+      btnSticky.disabled = false;
+      stickyKurirTxt.innerText = `Kurir: ${kurirDipilih.nama} (${bayar})`;
+    } else {
+      miniAvatar.innerText = '?';
+      miniNama.innerText = 'Tidak ada kurir di wilayah ini';
+      miniSub.innerText = 'Ubah filter kabupaten ke Semua Kab.';
+      btnOrder.disabled = true;
+      btnSticky.disabled = true;
+      stickyKurirTxt.innerText = 'Kurir: Tidak tersedia';
+    }
   }
 
   document.getElementById('listKurirAdmin').innerHTML = kurirs.length === 0
@@ -1652,7 +1742,7 @@ function render(){
     const safeId = escAttr(o.id);
     const safeKurirWa = escAttr(o.kurirWa);
     const badge = o.status === 'baru' ? '<span class="badge baru">BARU</span>' : o.status === 'otw' ? '<span class="badge otw">OTW</span>' : o.status === 'selesai' ? '<span class="badge selesai">SELESAI</span>' : '<span class="badge batal">BATAL</span>';
-    myHtml += `<div style="background:#14141E;border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:10px;border-left:4px solid #22C55E"><div style="display:flex;justify-content:space-between">${badge}<small style="color:var(--muted)">${escHtml(o.waktu)}</small></div><br><b>${escHtml(o.kode)} - ${escHtml(o.jenis)} - ${escHtml(o.barang)}</b><br><small>Kurir: ${escHtml(o.kurir)} • ${escHtml(o.bayar)}</small><br>Jemput: ${escHtml(o.jemput)}<br>Antar: ${escHtml(o.antar)} (${escHtml(o.kab)} - ${escHtml(o.kec)})<br><small>Catatan: ${escHtml(o.catatan || '-')}</small><br>Ongkir Rp ${(Number(o.ongkir) || 0).toLocaleString('id-ID')} • Total <b>Rp ${(Number(o.total) || 0).toLocaleString('id-ID')}</b><br><br><div class="flex"><button type="button" style="background:#25D366;color:#fff" onclick="chatKurir('${safeKurirWa}')">Chat Kurir</button><button type="button" style="background:#333;color:#fff" onclick="bukaMaps('${safeId}')">Maps</button></div></div>`;
+    myHtml += `<div style="background:#14141E;border:1px solid var(--border);border-radius:14px;padding:10px;margin-bottom:8px;border-left:4px solid #22C55E;font-size:12px"><div style="display:flex;justify-content:space-between">${badge}<small style="color:var(--muted)">${escHtml(o.waktu)}</small></div><div style="margin-top:4px"><b>${escHtml(o.kode)} - ${escHtml(o.jenis)} - ${escHtml(o.barang)}</b></div><small>Kurir: ${escHtml(o.kurir)} • ${escHtml(o.bayar)}</small><br>Jemput: ${escHtml(o.jemput)}<br>Antar: ${escHtml(o.antar)} (${escHtml(o.kab)} - ${escHtml(o.kec)})<br>Total <b>Rp ${(Number(o.total) || 0).toLocaleString('id-ID')}</b><div class="flex" style="margin-top:8px"><button type="button" style="background:#25D366;color:#fff" onclick="chatKurir('${safeKurirWa}')">Chat WA</button><button type="button" style="background:#333;color:#fff" onclick="bukaMaps('${safeId}')">Maps</button></div></div>`;
   });
   document.getElementById('myOrders').innerHTML = myHtml || '<p class="small">Belum ada order.</p>';
   document.getElementById('myOrdersHome').innerHTML = myHtml || '<p class="small">Belum ada order.</p>';
